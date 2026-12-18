@@ -260,6 +260,18 @@
   "ZAP-07-1.jpg": "q0zj4b7",
   "ZAP-07-2.jpg": "q0zj4b7"
  },
+ "onModel": {
+  "KAL-01": "KAL-01-6.jpg",
+  "KAL-02": "KAL-02-6.jpg",
+  "KAL-03": "KAL-03-6.jpg",
+  "SVE-02": "SVE-02-6.jpg",
+  "SVE-03": "SVE-03-6.jpg",
+  "SVE-04": "SVE-04-6.jpg",
+  "SVE-06": "SVE-06-6.jpg",
+  "TRK-01": "TRK-01-6.jpg",
+  "TRK-03": "TRK-03-6.jpg",
+  "TRK-04": "TRK-04-6.jpg"
+ },
  "products": {
   "BUN-01": {
    "guid": "358b69fb-f57e-11f1-aaf1-bc2411de8318"

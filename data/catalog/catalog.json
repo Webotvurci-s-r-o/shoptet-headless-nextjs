@@ -542,6 +542,26 @@
       "cs": "Tričko z organické bavlny – Rozložené",
       "en": "Organic cotton T-shirt – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "TRK-01-6.jpg",
+     "bg": {
+      "top": "#d8d4d1",
+      "bottom": "#ddd9d8"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Tričko z organické bavlny – Na postavě",
+      "en": "Organic cotton T-shirt – On model"
+     },
+     "model": {
+      "heightCm": 172,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -1126,6 +1146,26 @@
       "cs": "Tričko s dlouhým rukávem v proužku – Rozložené",
       "en": "Striped long-sleeve tee – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "TRK-03-6.jpg",
+     "bg": {
+      "top": "#d8d3cf",
+      "bottom": "#e0dbd7"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Tričko s dlouhým rukávem v proužku – Na postavě",
+      "en": "Striped long-sleeve tee – On model"
+     },
+     "model": {
+      "heightCm": 182,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -1396,6 +1436,26 @@
      "alt": {
       "cs": "Košile oxford – Rozložené",
       "en": "Oxford shirt – Laid flat"
+     }
+    },
+    {
+     "role": "onmodel",
+     "file": "TRK-04-6.jpg",
+     "bg": {
+      "top": "#d6d1cd",
+      "bottom": "#dad5d1"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Košile oxford – Na postavě",
+      "en": "Oxford shirt – On model"
+     },
+     "model": {
+      "heightCm": 182,
+      "size": "M"
      }
     }
    ],
@@ -2786,6 +2846,26 @@
       "cs": "Mikina s kapucí z těžké bavlny – Rozložené",
       "en": "Heavyweight hooded sweatshirt – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "SVE-02-6.jpg",
+     "bg": {
+      "top": "#d2cecb",
+      "bottom": "#d7d4d1"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Mikina s kapucí z těžké bavlny – Na postavě",
+      "en": "Heavyweight hooded sweatshirt – On model"
+     },
+     "model": {
+      "heightCm": 182,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -3064,6 +3144,26 @@
       "cs": "Pletený kardigan – Rozložené",
       "en": "Knitted cardigan – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "SVE-03-6.jpg",
+     "bg": {
+      "top": "#d7d2ce",
+      "bottom": "#dfdad6"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Pletený kardigan – Na postavě",
+      "en": "Knitted cardigan – On model"
+     },
+     "model": {
+      "heightCm": 172,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -3329,6 +3429,26 @@
      "alt": {
       "cs": "Rolák z jemné vlny – Rozložené",
       "en": "Fine wool turtleneck – Laid flat"
+     }
+    },
+    {
+     "role": "onmodel",
+     "file": "SVE-04-6.jpg",
+     "bg": {
+      "top": "#d1ccc8",
+      "bottom": "#dbd6d2"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Rolák z jemné vlny – Na postavě",
+      "en": "Fine wool turtleneck – On model"
+     },
+     "model": {
+      "heightCm": 172,
+      "size": "M"
      }
     }
    ],
@@ -3867,6 +3987,26 @@
      "alt": {
       "cs": "Norský svetr – Rozložené",
       "en": "Nordic pattern sweater – Laid flat"
+     }
+    },
+    {
+     "role": "onmodel",
+     "file": "SVE-06-6.jpg",
+     "bg": {
+      "top": "#dcd7d3",
+      "bottom": "#ddd8d4"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Norský svetr – Na postavě",
+      "en": "Nordic pattern sweater – On model"
+     },
+     "model": {
+      "heightCm": 182,
+      "size": "M"
      }
     }
    ],
@@ -4410,6 +4550,26 @@
       "cs": "Lněné kalhoty – Rozložené",
       "en": "Linen trousers – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "KAL-01-6.jpg",
+     "bg": {
+      "top": "#d8d3d0",
+      "bottom": "#e2dedb"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Lněné kalhoty – Na postavě",
+      "en": "Linen trousers – On model"
+     },
+     "model": {
+      "heightCm": 172,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -4688,6 +4848,26 @@
       "cs": "Kalhoty chino – Rozložené",
       "en": "Chino trousers – Laid flat"
      }
+    },
+    {
+     "role": "onmodel",
+     "file": "KAL-02-6.jpg",
+     "bg": {
+      "top": "#d5d1cd",
+      "bottom": "#dfdad7"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Kalhoty chino – Na postavě",
+      "en": "Chino trousers – On model"
+     },
+     "model": {
+      "heightCm": 182,
+      "size": "M"
+     }
     }
    ],
    "shots": [
@@ -4958,6 +5138,26 @@
      "alt": {
       "cs": "Džíny rovný střih – Rozložené",
       "en": "Straight-leg jeans – Laid flat"
+     }
+    },
+    {
+     "role": "onmodel",
+     "file": "KAL-03-6.jpg",
+     "bg": {
+      "top": "#dad6d2",
+      "bottom": "#e0dcd9"
+     },
+     "caption": {
+      "cs": "Na postavě",
+      "en": "On model"
+     },
+     "alt": {
+      "cs": "Džíny rovný střih – Na postavě",
+      "en": "Straight-leg jeans – On model"
+     },
+     "model": {
+      "heightCm": 172,
+      "size": "M"
      }
     }
    ],
