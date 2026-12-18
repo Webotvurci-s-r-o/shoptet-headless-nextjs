@@ -22,6 +22,8 @@ interface Props {
 
 const SHOPTET_PREMIUM_URL = "https://www.shoptetpremium.cz/?utm_source=footer&utm_medium=link&utm_campaign=create_by_shoptet";
 
+const SOURCE_CODE_URL = "https://github.com/Webotvurci-s-r-o/shoptet-headless-nextjs";
+
 // 44 px tap target on touch, a denser 32 px row on desktop.
 const LINK = "tap-target inline-flex min-h-tap items-center no-underline hover:underline min-[56rem]:min-h-8";
 
@@ -158,6 +160,16 @@ export async function Footer({ departments, information, footer }: Props) {
               </p>
             </div>
           </div>
+          <a
+            href={SOURCE_CODE_URL}
+            target="_blank"
+            rel="noopener"
+            data-testid="footer-source"
+            className="inline-flex min-h-tap flex-none items-center justify-start text-meta text-ink-2 no-underline hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {cs.layout.footerSource}
+            <span className="sr-only"> {cs.layout.agencyNewTab}</span>
+          </a>
           <HoodLink className="inline-flex min-h-tap flex-none items-center justify-center rounded-control px-3 text-meta text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
           <a
             href={agencyOfferUrlFor("footer", undefined, locale)}

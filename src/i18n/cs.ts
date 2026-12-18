@@ -121,6 +121,7 @@ export const cs = {
     demoNoticeCta: "Chci takový e-shop",
     footerA11y: "Prohlášení o přístupnosti",
     footerReviews: "Pravidla zveřejňování recenzí",
+    footerSource: "Zdrojový kód na GitHubu",
     drawerMore: "Další stránky",
     drawerSale: "Akce",
     drawerJournal: "Deník",

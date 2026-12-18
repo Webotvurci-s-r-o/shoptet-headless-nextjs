@@ -67,6 +67,19 @@ test("every internal footer link answers 200", async ({ page, request, isMobile 
   }
 });
 
+test("footer links to the public source code (cs, en)", async ({ page }, testInfo) => {
+  for (const [path, name, tag] of [["/", "Zdrojový kód na GitHubu", "cs"], ["/en/", "Source code on GitHub", "en"]] as const) {
+    await page.goto(path);
+    const link = page.getByRole("contentinfo").getByTestId("footer-source");
+    await expect(link).toContainText(name);
+    await expect(link).toHaveAttribute("href", "https://github.com/Webotvurci-s-r-o/shoptet-headless-nextjs");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+    await link.scrollIntoViewIfNeeded();
+    await page.getByRole("contentinfo").screenshot({ path: `tmp/shots/foot-1-${tag}-${testInfo.project.name}.png` });
+  }
+});
+
 test("footer: O nas is not under Nakup", async ({ page }) => {
   for (const [path, shopping, about] of [["/", "Nákup", /^O nás/], ["/en/", "Shopping", /^About us/]] as const) {
     await page.goto(path);

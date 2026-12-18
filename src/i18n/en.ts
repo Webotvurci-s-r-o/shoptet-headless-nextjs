@@ -109,6 +109,7 @@ export const en = {
     demoNoticeCta: "I want a store like this",
     footerA11y: "Accessibility statement",
     footerReviews: "Review publishing rules",
+    footerSource: "Source code on GitHub",
     drawerMore: "More pages",
     drawerSale: "Sale",
     drawerJournal: "Journal",
