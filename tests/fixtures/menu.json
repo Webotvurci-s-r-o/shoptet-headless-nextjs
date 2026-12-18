@@ -1,0 +1,416 @@
+{
+ "header": [
+  {
+   "title": "Triplepack",
+   "url": "/triplepack/",
+   "indexName": "triplepack",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Lifelike twister",
+     "url": "/lifelike-twister/",
+     "indexName": "lifelike-twister",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Míchané ořechové krémy",
+     "url": "/michane-orechove-kremy/",
+     "indexName": "michane-orechove-kremy",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Ořechové krémy",
+     "url": "/orechove-kremy/",
+     "indexName": "orechove-kremy",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Shoptet Promo",
+   "url": "/shoptet-promo/",
+   "indexName": "shoptet-promo",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Okuliare a šošovky",
+   "url": "/okuliare-a-sosovky/",
+   "indexName": "okuliare-a-sosovky",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Okuliare",
+     "url": "/okuliare/",
+     "indexName": "okuliare",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Šošovky",
+     "url": "/sosovky/",
+     "indexName": "sosovky",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "kancelar24",
+   "url": "/kancelar24/",
+   "indexName": "kancelar24",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Oblečení",
+   "url": "/obleceni/",
+   "indexName": "obleceni",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Pánské",
+     "url": "/panske-obleceni/",
+     "indexName": "panske-obleceni",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Dámské",
+     "url": "/damske-obleceni/",
+     "indexName": "damske-obleceni",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Dětské",
+     "url": "/detske-obleceni/",
+     "indexName": "detske-obleceni",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Módní doplňky",
+   "url": "/modni-doplnky/",
+   "indexName": "modni-doplnky",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Hodinky",
+     "url": "/hodinky/",
+     "indexName": "hodinky",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Brýle",
+     "url": "/bryle/",
+     "indexName": "bryle",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Boty",
+     "url": "/boty/",
+     "indexName": "boty",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Do domácnosti",
+   "url": "/do-domacnosti/",
+   "indexName": "do-domacnosti",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Do kuchyně",
+     "url": "/do-kuchyne/",
+     "indexName": "do-kuchyne",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Do obýváku",
+     "url": "/do-obyvaku/",
+     "indexName": "do-obyvaku",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Do pracovny",
+     "url": "/do-pracovny/",
+     "indexName": "do-pracovny",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Do koupelny",
+     "url": "/do-koupelny/",
+     "indexName": "do-koupelny",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "vyprodejpovleceni",
+   "url": "/vyprodejpovleceni/",
+   "indexName": "vyprodejpovleceni",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "mi-band",
+   "url": "/mi-band/",
+   "indexName": "mi-band",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "perle",
+   "url": "/perle/",
+   "indexName": "perle",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "premium",
+     "url": "/premium/",
+     "indexName": "premium",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "custompack-products",
+   "url": "/custompack-products/",
+   "indexName": "custompack-products",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "insomnium",
+   "url": "/insomnium/",
+   "indexName": "insomnium",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "kamera",
+     "url": "/kamera/",
+     "indexName": "kamera",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "rekordér",
+     "url": "/rekorder/",
+     "indexName": "rekorder",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "disk",
+     "url": "/disk/",
+     "indexName": "disk",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Konfigurovatelné",
+   "url": "/konfigurovatelne/",
+   "indexName": "konfigurovatelne",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "NOGOL",
+   "url": "/nogol/",
+   "indexName": "nogol",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "kosiksiete.sk",
+   "url": "/kosiksiete-sk/",
+   "indexName": "kosiksiete-sk",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Sprchy",
+   "url": "/sprchy/",
+   "indexName": "sprchy",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Produktová kalkulačka",
+   "url": "/produktova-kalkulacka/",
+   "indexName": "produktova-kalkulacka",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Parametr",
+     "url": "/parametr/",
+     "indexName": "parametr",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Demo: Termika",
+   "url": "/demo--termika/",
+   "indexName": "demo--termika",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": [
+    {
+     "title": "Kotle a tepelná čerpadla",
+     "url": "/kotle-a-tepelna-cerpadla/",
+     "indexName": "kotle-a-tepelna-cerpadla",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Radiátory",
+     "url": "/radiatory/",
+     "indexName": "radiatory",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Podlahové topení",
+     "url": "/podlahove-topeni/",
+     "indexName": "podlahove-topeni",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Čerpadla",
+     "url": "/cerpadla/",
+     "indexName": "cerpadla",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Baterie a sprchy",
+     "url": "/baterie-a-sprchy/",
+     "indexName": "baterie-a-sprchy",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Trubky a fitinky",
+     "url": "/trubky-a-fitinky/",
+     "indexName": "trubky-a-fitinky",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    },
+    {
+     "title": "Nářadí",
+     "url": "/naradi/",
+     "indexName": "naradi",
+     "type": "CATEGORY",
+     "openInNewTab": false
+    }
+   ]
+  },
+  {
+   "title": "Hlídač test",
+   "url": "/hlidac-test/",
+   "indexName": "hlidac-test",
+   "type": "CATEGORY",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Obchodní podmínky",
+   "url": "/obchodni-podminky/",
+   "indexName": "obchodni-podminky",
+   "type": "ARTICLE",
+   "openInNewTab": false,
+   "items": []
+  },
+  {
+   "title": "Kontakty",
+   "url": "/kontakty/",
+   "indexName": "kontakty",
+   "type": "ARTICLE",
+   "openInNewTab": false,
+   "items": []
+  }
+ ],
+ "footer": [
+  {
+   "title": "Obchodní podmínky",
+   "url": "/obchodni-podminky/",
+   "indexName": "obchodni-podminky",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  },
+  {
+   "title": "Napište nám",
+   "url": "/napiste-nam/",
+   "indexName": "napiste-nam",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  },
+  {
+   "title": "Kontakty",
+   "url": "/kontakty/",
+   "indexName": "kontakty",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  }
+ ],
+ "information": [
+  {
+   "title": "Jak nakupovat",
+   "url": "/jak-nakupovat/",
+   "indexName": "jak-nakupovat",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  },
+  {
+   "title": "Obchodní podmínky",
+   "url": "/obchodni-podminky/",
+   "indexName": "obchodni-podminky",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  },
+  {
+   "title": "Podmínky ochrany osobních údajů",
+   "url": "/podminky-ochrany-osobnich-udaju/",
+   "indexName": "podminky-ochrany-osobnich-udaju",
+   "type": "ARTICLE",
+   "openInNewTab": false
+  }
+ ]
+}

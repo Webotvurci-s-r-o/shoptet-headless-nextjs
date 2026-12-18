@@ -1,0 +1,36 @@
+{
+ "category": {
+  "id": "673",
+  "name": "Oblečení",
+  "indexName": "obleceni",
+  "description": null,
+  "secondDescription": null,
+  "image": null,
+  "metaTitle": "Oblečení - Webotvůrci PREMIUM",
+  "metaDescription": "Oblečení, Webotvůrci PREMIUM",
+  "canonicalLinkUrl": null,
+  "subcategories": [
+   {
+    "name": "Pánské oblečení",
+    "indexName": "panske-obleceni",
+    "image": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/categories/orig/21-1-1.jpg"
+   },
+   {
+    "name": "Dámské oblečení",
+    "indexName": "damske-obleceni",
+    "image": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/categories/orig/23-1.jpg"
+   },
+   {
+    "name": "Dětské oblečení",
+    "indexName": "detske-obleceni",
+    "image": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/categories/orig/34-1.jpg"
+   }
+  ],
+  "breadcrumbs": [
+   {
+    "name": "Oblečení",
+    "indexName": "obleceni"
+   }
+  ]
+ }
+}

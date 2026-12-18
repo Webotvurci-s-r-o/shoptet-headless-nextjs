@@ -1,0 +1,374 @@
+{
+ "filteredCategoryProducts": {
+  "edges": [
+   {
+    "node": {
+     "id": "37",
+     "name": "Koš odpadkový Curver FLIPBIN 25l NEW YORK",
+     "indexName": "kos-odpadkovy-curver-flipbin-25l-new-york",
+     "url": "https://656562.myshoptet.com/do-domacnosti/kos-odpadkovy-curver-flipbin-25l-new-york/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/37.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": null,
+     "flags": [
+      {
+       "id": "tip",
+       "code": "tip",
+       "name": "Tip",
+       "color": ""
+      }
+     ],
+     "priceRange": {
+      "min": {
+       "amount": "310.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "310.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "SOLD_OUT",
+      "label": "Vyprodáno",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "37",
+         "price": {
+          "current": {
+           "amount": "310.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "39",
+     "name": "Linteo box kapesníků",
+     "indexName": "linteo-box-kapesniku",
+     "url": "https://656562.myshoptet.com/do-domacnosti/linteo-box-kapesniku/",
+     "hasVariants": true,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/39.png?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": {
+      "name": "Linteo",
+      "indexName": "linteo"
+     },
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "50.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "50.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "39",
+         "price": {
+          "current": {
+           "amount": "50.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "38",
+     "name": "Lampička na knihu - Tiny Tim",
+     "indexName": "lampicka-na-knihu-tiny-tim",
+     "url": "https://656562.myshoptet.com/do-obyvaku/lampicka-na-knihu-tiny-tim/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/38.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": null,
+     "flags": [
+      {
+       "id": "new",
+       "code": "new",
+       "name": "Novinka",
+       "color": ""
+      }
+     ],
+     "priceRange": {
+      "min": {
+       "amount": "310.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "310.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "38",
+         "price": {
+          "current": {
+           "amount": "310.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "40",
+     "name": "Polštář disketa",
+     "indexName": "polstar-disketa",
+     "url": "https://656562.myshoptet.com/do-obyvaku/polstar-disketa/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/40.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": null,
+     "flags": [
+      {
+       "id": "tip",
+       "code": "tip",
+       "name": "Tip",
+       "color": ""
+      },
+      {
+       "id": "custom1",
+       "code": "custom1",
+       "name": "Výprodej",
+       "color": "ffc702"
+      }
+     ],
+     "priceRange": {
+      "min": {
+       "amount": "225.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "225.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "41",
+         "price": {
+          "current": {
+           "amount": "225.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "41",
+     "name": "Pouzdro na kontaktní čočky - sova",
+     "indexName": "pouzdro-na-kontaktni-cocky-sova",
+     "url": "https://656562.myshoptet.com/do-koupelny/pouzdro-na-kontaktni-cocky-sova/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/41.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": null,
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "125.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "125.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "42",
+         "price": {
+          "current": {
+           "amount": "125.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "332",
+     "name": "Proteinová tyčinka s kolagenem a lískovým oříškem",
+     "indexName": "proteinova-tycinka-s-kolagenem-a-liskovym-oriskem",
+     "url": "https://656562.myshoptet.com/do-domacnosti/proteinova-tycinka-s-kolagenem-a-liskovym-oriskem/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": null,
+     "brand": null,
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "999.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "999.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "395",
+         "price": {
+          "current": {
+           "amount": "999.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "42",
+     "name": "Toaletní taška - Dokonalý gentleman",
+     "indexName": "toaletni-taska-dokonaly-gentleman",
+     "url": "https://656562.myshoptet.com/do-koupelny/toaletni-taska-dokonaly-gentleman/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/42.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": null,
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "775.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "775.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "43",
+         "price": {
+          "current": {
+           "amount": "775.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

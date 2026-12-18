@@ -1,0 +1,260 @@
+/* vitrína: Shoptet checkout reskin (steps 1-3 + thank-you page).
+   Everything is scoped to html.vt-co, which checkout.head.js sets only on /objednavka/, /order/ and /en/order/ paths,
+   so the rest of the Shoptet frontend stays untouched. Tokens mirror src/app/globals.css (light theme). */
+html.vt-co {
+  --vt-paper: #ffffff;
+  --vt-paper-2: #f6f5fa;
+  --vt-ink: #1d1e3a;
+  --vt-ink-2: #4b4c6b;
+  --vt-line: #dcdbe6;
+  --vt-accent: #2a3fd4;
+  --vt-accent-hover: #1f30a8;
+  --vt-tape: #ffdd4a;
+  --vt-night: #16173a;
+  --vt-ok: #1c7a4a;
+  --vt-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vt-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+}
+html.vt-co body {
+  background: var(--vt-paper-2);
+  color: var(--vt-ink);
+  font-family: var(--vt-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+html.vt-co body :is(input, select, textarea, button, .btn, label, h1, h2, h3, h4, p, a, span, strong, td, th, li) {
+  font-family: var(--vt-sans);
+}
+
+/* Foreign Shoptet chrome: top bar, logo, search, category menu, cookie bar, footer, chat bubbles. */
+html.vt-co :is(.top-navigation-bar, #header, #navigation, .siteCookies, #footer, footer, .footer-banners,
+  .custom-footer, .menu-helper, .search, .header-top) {
+  display: none !important;
+}
+html.vt-co .overall-wrapper { padding-top: 0 !important; background: transparent; }
+html.vt-co .content-wrapper, html.vt-co .content-wrapper-in, html.vt-co #content { background: transparent; }
+html.vt-co .content-wrapper.container { max-width: 76rem; padding: 0 20px; }
+
+/* Step bar. */
+html.vt-co ol.cart-header {
+  background: transparent; border: 0; margin: 24px 0 8px; padding: 0;
+  display: flex; gap: 8px;
+}
+html.vt-co ol.cart-header li {
+  flex: 1; border: 0 !important; background: transparent; padding: 0;
+}
+html.vt-co ol.cart-header li :is(a, span, strong) {
+  text-transform: none; font-size: 15px; font-weight: 500; color: var(--vt-ink-2);
+  letter-spacing: 0;
+}
+html.vt-co ol.cart-header li.active :is(a, span, strong) { color: var(--vt-ink); font-weight: 600; }
+html.vt-co ol.cart-header li::after { display: none !important; }
+html.vt-co ol.cart-header li > * {
+  display: flex; align-items: center; gap: 10px; padding: 12px 0;
+  border-bottom: 3px solid var(--vt-line);
+}
+html.vt-co ol.cart-header li.active > * { border-bottom-color: var(--vt-accent); }
+html.vt-co ol.cart-header li.completed > * { border-bottom-color: var(--vt-ink-2); }
+html.vt-co ol.cart-header li::before {
+  border-color: currentColor !important; color: var(--vt-ink-2); background: transparent !important;
+}
+html.vt-co ol.cart-header li.active::before { color: var(--vt-accent); }
+
+/* Main column and sidebar as cards. */
+html.vt-co .cart-inner { background: transparent; }
+html.vt-co #checkoutContent > .cart-content,
+html.vt-co #checkoutSidebar .order-summary {
+  background: var(--vt-paper); border: 1px solid var(--vt-line); border-radius: 16px;
+  padding: 24px 28px; box-shadow: 0 1px 2px rgb(22 23 58 / .04);
+}
+html.vt-co #checkoutSidebar .order-summary { padding: 20px 22px; }
+html.vt-co #checkoutContent { padding-top: 16px; }
+html.vt-co #checkoutSidebar { padding-top: 16px; }
+@media (max-width: 767px) {
+  html.vt-co #checkoutContent > .cart-content,
+  html.vt-co #checkoutSidebar .order-summary { padding: 18px 16px; border-radius: 12px; }
+  html.vt-co .content-wrapper.container { padding: 0 12px; }
+}
+
+/* Headings: sentence case, Onest 600, no icons. */
+html.vt-co :is(h1, h2, h3, h4, .h4, .order-icon) {
+  text-transform: none !important; letter-spacing: 0 !important; color: var(--vt-ink);
+}
+html.vt-co h2.order-icon {
+  font-size: 22px; font-weight: 600; padding-left: 0 !important; margin: 8px 0 16px; line-height: 1.25;
+}
+html.vt-co h2.order-icon::before { display: none !important; }
+
+/* Form controls. */
+html.vt-co .form-control,
+html.vt-co :is(input[type=text], input[type=email], input[type=tel], select, textarea) {
+  border: 1px solid var(--vt-line); border-radius: 10px; min-height: 48px; font-size: 16px;
+  color: var(--vt-ink); background-color: var(--vt-paper); box-shadow: none;
+}
+html.vt-co .form-control:focus, html.vt-co :is(input, select, textarea):focus {
+  border-color: var(--vt-accent); outline: 2px solid rgb(42 63 212 / .25); outline-offset: 0;
+}
+html.vt-co label { color: var(--vt-ink-2); }
+/* Currency is chosen in the showroom (CZK / EUR); switching it here would desync the headless cart. */
+html.vt-co .form-group:has(#payment-currency) { display: none; }
+
+/* Shipping and payment options as selectable rows. */
+html.vt-co #order-form .radio-wrapper,
+html.vt-co .shipping-billing-table .radio-wrapper {
+  border: 1px solid var(--vt-line) !important; border-radius: 12px; margin: 0 0 8px; padding: 6px 14px;
+  background: var(--vt-paper); transition: border-color .15s, box-shadow .15s;
+}
+html.vt-co .shipping-billing-table .radio-wrapper:hover { border-color: #b9bad2 !important; }
+html.vt-co .shipping-billing-table .radio-wrapper.active {
+  border-color: var(--vt-accent) !important; box-shadow: 0 0 0 1px var(--vt-accent);
+}
+html.vt-co .shipping-billing-table .radio-wrapper > label,
+html.vt-co #order-form .radio-wrapper > label { min-height: 48px; }
+html.vt-co .shipping-billing-table :is(.shipping-billing-name, .billing-name, label b, label strong) {
+  text-transform: none !important; font-weight: 600; font-size: 16px; color: var(--vt-ink) !important; letter-spacing: 0;
+}
+html.vt-co .shipping-billing-table :is(.payment-shipping-price, .price) { color: var(--vt-ink); font-weight: 600; }
+html.vt-co .shipping-billing-table .for-free { color: var(--vt-ok) !important; text-transform: none; }
+html.vt-co #order-form .radio-wrapper .sublabel,
+html.vt-co #order-form .radio-wrapper .sublabel a,
+html.vt-co #order-form .radio-wrapper .sublabel .specified-shipping-method,
+html.vt-co .shipping-billing-table .radio-wrapper :is(.sublabel, .shipping-description, small) {
+  font-size: 14px !important; line-height: 1.35; color: var(--vt-ink-2);
+}
+html.vt-co .shipping-billing-table .radio-wrapper .sublabel a { color: var(--vt-accent) !important; text-decoration: underline; }
+html.vt-co input[type=radio], html.vt-co input[type=checkbox] { accent-color: var(--vt-accent); }
+
+/* Sidebar: recap, help box (dark text, AA), totals. */
+html.vt-co #checkoutSidebar .contact-box {
+  background: var(--vt-paper-2) !important; color: var(--vt-ink) !important; border-radius: 12px;
+  border: 1px solid var(--vt-line);
+}
+html.vt-co #checkoutSidebar .contact-box :is(*, a) { color: var(--vt-ink) !important; text-transform: none !important; }
+html.vt-co #checkoutSidebar .toggle-contacts,
+html.vt-co #checkoutSidebar .toggle-contacts span { color: var(--vt-ink) !important; background: transparent !important; }
+html.vt-co #checkoutSidebar .toggle-contacts { font-weight: 600; font-size: 15px; }
+html.vt-co #checkoutSidebar .order-summary :is(h2, h3, h4, .h4) { font-size: 18px; font-weight: 600; }
+html.vt-co .cart-item-name a { color: var(--vt-ink) !important; text-transform: none !important; font-weight: 600; }
+html.vt-co .cart-item-name :is(span, small, .variant, .cart-item-variant) {
+  color: var(--vt-ink-2) !important; text-transform: none !important; font-size: 14px;
+}
+html.vt-co .recapitulation-single :is(strong, span, .price) { color: var(--vt-ink) !important; }
+html.vt-co .order-summary-item.price strong,
+html.vt-co .order-summary-item.price .price-wrapper {
+  font-family: var(--vt-display); font-weight: 700; font-stretch: 85%; letter-spacing: 0;
+}
+
+/* Buttons: one action colour, pill shape. */
+html.vt-co :is(.next-step .btn, .btn.btn-conversion, .btn-primary, button[data-testid=buttonNextStep],
+  button[data-testid=buttonSubmit], a[data-testid=buttonNextStep]) {
+  background: var(--vt-accent) !important; border: 0 !important; color: #fff !important;
+  border-radius: 999px !important; min-height: 52px; padding: 0 28px !important;
+  font-size: 17px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important;
+  box-shadow: 0 6px 16px -6px rgb(42 63 212 / .55);
+}
+html.vt-co :is(.next-step .btn, .btn.btn-conversion, button[data-testid=buttonNextStep]):hover {
+  background: var(--vt-accent-hover) !important;
+}
+html.vt-co :is(.next-step .btn, button[data-testid=buttonNextStep], button[data-testid=buttonSubmit])::after,
+html.vt-co :is(.next-step .btn, button[data-testid=buttonNextStep])::before { display: none !important; }
+html.vt-co :is(a[data-testid=buttonPrevStep], .next-step .previous-step-link, .back-step) {
+  color: var(--vt-ink-2) !important; text-decoration: underline; text-underline-offset: 3px;
+}
+html.vt-co :is(.btn, button, a):focus-visible { outline: 2px solid var(--vt-accent) !important; outline-offset: 3px; }
+html.vt-co a { color: var(--vt-accent); }
+
+html.vt-co {
+  & .shipping-billing-table .radio-wrapper > label { display: flex; justify-content: space-between; gap: 12px; }
+  & .radio-wrapper > label .payment-info { flex: 1; min-width: 0; }
+  & .radio-wrapper > label .payment-shipping-price { flex: none; margin-left: auto; white-space: nowrap; }
+  & .cart-item { display: flex; align-items: center; width: 100%; }
+  & .cart-item-name { flex: 1 1 0; width: auto; min-width: 0; }
+  & :is(.cart-item-amount, .cart-item-price) { flex: none; width: auto; white-space: nowrap; text-align: right; }
+}
+/* --- footer snippet: rules below ship in common-footer (8 192-char limit per snippet) --- */
+html.vt-co {
+  & .order-summary-item.helper > div { flex: none; white-space: nowrap; }
+  & .order-summary-item.helper > div:last-child { flex: 1; text-align: right; }
+}
+/* Our header (injected by checkout.js). */
+.vt-co-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--vt-night); color: #f3f1ff;
+  font-family: var(--vt-sans);
+}
+.vt-co-bar__in {
+  max-width: 76rem; margin: 0 auto; padding: 0 20px; min-height: 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.vt-co-logo {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-family: var(--vt-display); font-weight: 700; font-stretch: 85%; font-size: 28px; line-height: 1;
+  letter-spacing: -0.02em; color: #f3f1ff !important; text-decoration: none !important;
+}
+.vt-co-logo i {
+  width: 10px; height: 10px; border-radius: 2px; background: var(--vt-tape);
+  box-shadow: 0 0 12px 2px rgb(255 221 74 / .6);
+}
+.vt-co-secure { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #c4c3e6; }
+.vt-co-secure svg { flex: none; }
+.vt-co-back {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  font-size: 15px; font-weight: 500; color: #f3f1ff !important; text-decoration: underline !important;
+  text-underline-offset: 4px; text-decoration-color: rgb(243 241 255 / .45) !important;
+}
+.vt-co-back:hover { text-decoration-color: currentColor !important; }
+.vt-co-back:focus-visible, .vt-co-logo:focus-visible { outline: 2px solid var(--vt-tape); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 639px) {
+  .vt-co-bar__in { min-height: 56px; }
+  .vt-co-logo { font-size: 24px; }
+  .vt-co-secure span { display: none; }
+}
+
+html.vt-co {
+/* Polish: neutral back link, sentence case, hidden impossible combinations, quiet help box. */
+& :is(.next-step, #checkoutSidebar) [data-testid=buttonPrevStep],
+& .next-step a.btn:not([data-testid=buttonNextStep]) {
+  background: transparent !important; box-shadow: none !important; color: var(--vt-ink-2) !important;
+  font-weight: 500 !important; text-decoration: underline !important; text-underline-offset: 3px;
+}
+& :is(.btn, .btn *, .for-free, .recapitulation-single *, .contact-box *, .cart-header *) { text-transform: none !important; }
+& .shipping-billing-table .radio-wrapper:has(input:disabled) { display: none; }
+& #checkoutSidebar > .cart-content { background: transparent !important; }
+& #checkoutSidebar .contact-box { border: 1px solid var(--vt-line) !important; box-shadow: none !important; }
+& .order-summary-item.price { border-top-color: var(--vt-line) !important; }
+& .cart-item-amount, & .cart-item-price { border-color: var(--vt-line) !important; }
+/* S3: accessible help icon (contrast, hit area) and map modal close button. */
+& .question-tooltip { position: relative; background: var(--vt-accent) !important; color: #fff !important; }
+& .question-tooltip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+& #cboxClose { width: 44px !important; height: 44px !important; }
+/* U4: no empty heading (country and currency selects are hidden), one-line prices, help box in vitrina tokens. */
+& .co-basic-information:has(#payment-currency) { display: none !important; }
+& #checkoutSidebar :is(.price, .price-wrapper, .cart-item-price, .recapitulation-single span, .order-summary-item.price *) { white-space: nowrap; }
+& #checkoutSidebar .toggle-contacts { border: 1px solid var(--vt-line) !important; border-radius: 12px; background: var(--vt-paper-2) !important; box-shadow: none !important; }
+/* AH4: demo phone and e-mail are unanswered; the help box links to the FAQ. */
+& .contact-box :is(img, strong, ul), & .toggle-contacts span { display: none; }
+& .vt-co-help { display: block; padding: 14px; font-weight: 600; text-decoration: underline; }
+/* Z1: step 1 spacing (shipping to payment about 48px), next-step buttons under the card, even option cards. */
+& .co-delivery-method { padding-block: 16px 0; }
+& .co-payment-method { padding-block: 0 8px; margin-top: 48px; }
+& #order-form .radio-wrapper { padding: 4px 14px; }
+& #order-form .radio-wrapper > label { margin: 0; padding-block: 13px; }
+& .next-step { margin-top: 16px; gap: 12px; }
+& .next-step-forward { flex: 1; }
+& .vt-co-total { display: none; }
+}
+/* AE6: mobile step label, one-line option rows with right-aligned price, sticky continue button, recap widths. */
+/* AF5: the sticky bar also shows the order total (checkout.js copies it from the recap). */
+@media (max-width: 767px) {
+  html.vt-co {
+    & .vt-co-total { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; & small { font-size: 11px; color: var(--vt-ink-2); } & b { font-size: 15px; } }
+    & ol.cart-header { position: static !important; width: auto !important; margin: 16px 0 4px; }
+    & ol.cart-header li:not(.active) { display: none !important; }
+    & ol.cart-header li.active { display: block !important; }
+    & ol.cart-header li.active > *::before { font-weight: 600; color: var(--vt-accent); margin-right: 8px; }
+    & ol.cart-header li.step-1 > *::before { content: "1/3"; }
+    & ol.cart-header li.step-2 > *::before { content: "2/3"; }
+    & ol.cart-header li.step-3 > *::before { content: "3/3"; }
+    & .next-step { display: flex; flex-direction: row; align-items: center; position: sticky; bottom: 0; z-index: 60; margin: 16px -12px 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: #f6f5fa; border-top: 1px solid var(--vt-line); box-shadow: 0 -4px 14px rgb(20 16 60 / .1); }
+  }
+}

@@ -1,0 +1,583 @@
+[
+ {
+  "product": "BUN-01",
+  "name": "Roman J.",
+  "rating": 5,
+  "date": "2026-07-22T13:49:00+0100",
+  "text": "Vlněný kabát v klasickém střihu, sedí v ramenou. Podšívka je hladká a nelepí se na svetr."
+ },
+ {
+  "product": "BUN-01",
+  "name": "Barbora L.",
+  "rating": 4,
+  "date": "2026-09-16T14:37:00+0100",
+  "text": "Hezky padne, dvě kapsy jsou hluboké. Za mrazu bych pod něj chtěla ještě silnější svetr."
+ },
+ {
+  "product": "BUN-04",
+  "name": "Vladimír N.",
+  "rating": 4,
+  "date": "2026-08-11T12:19:00+0100",
+  "text": "Do deště funguje, po hodině na kole jsem byl suchý. Kapuce se dá stáhnout."
+ },
+ {
+  "product": "BUN-06",
+  "name": "Dana P.",
+  "rating": 5,
+  "date": "2026-10-03T19:11:00+0100",
+  "text": "Fleece je z recyklovaného materiálu, hřeje a není těžký. Zip jde hladce."
+ },
+ {
+  "product": "BUN-06",
+  "name": "Jakub R.",
+  "rating": 3,
+  "date": "2026-10-04T08:36:00+0100",
+  "text": "Příjemná bunda, ale po prvním praní se na lokti objevily žmolky."
+ },
+ {
+  "product": "KAL-01",
+  "name": "Michaela C.",
+  "rating": 5,
+  "date": "2026-06-14T09:06:00+0100",
+  "text": "Lněné kalhoty s gumou v pase a šňůrkou, pohodlné na cesty. Velikost S odpovídá tabulce."
+ },
+ {
+  "product": "KAL-01",
+  "name": "Filip K.",
+  "rating": 4,
+  "date": "2026-07-10T16:40:00+0100",
+  "text": "Hodí se na léto, vyžehlené vypadají slušně. Po celodenním sezení se hodně mačkají."
+ },
+ {
+  "product": "KAL-03",
+  "name": "Simona B.",
+  "rating": 4,
+  "date": "2026-07-18T18:04:00+0100",
+  "text": "Délka nohavic 32 mi vyšla akorát. Pas by mohl být o půl čísla menší."
+ },
+ {
+  "product": "KAL-03",
+  "name": "Adam H.",
+  "rating": 5,
+  "date": "2026-10-18T12:06:00+0100",
+  "text": "Džíny rovného střihu bez strečového materiálu, nejdřív tuhé, po týdnu rozchozené."
+ },
+ {
+  "product": "KAL-05",
+  "name": "Karel D.",
+  "rating": 5,
+  "date": "2026-07-14T07:39:00+0100",
+  "text": "Manšestr je jemný a netahá se na kolenou. Na zimu ideální s tlustšími ponožkami."
+ },
+ {
+  "product": "KAL-06",
+  "name": "Pavla S.",
+  "rating": 4,
+  "date": "2026-10-14T14:43:00+0100",
+  "text": "Tepláky jsou hustší a nepropouštějí zimu. Gumička v pase drží, šňůrka je dostatečně dlouhá."
+ },
+ {
+  "product": "KER-01",
+  "name": "Aleš P.",
+  "rating": 4,
+  "date": "2026-08-30T10:09:00+0100",
+  "text": "Pěkná jednoduchá váza. Dno je neglazované, hodí se podložit."
+ },
+ {
+  "product": "KER-01",
+  "name": "Libuše H.",
+  "rating": 5,
+  "date": "2026-09-05T17:56:00+0100",
+  "text": "Váza z kameniny je těžká, stojí pevně. Do ní se vejde velká kytice pivoněk."
+ },
+ {
+  "product": "KER-03",
+  "name": "Roman C.",
+  "rating": 3,
+  "date": "2026-10-07T17:14:00+0100",
+  "text": "Okrová barva je tmavší než na fotkách. Jinak nemám výhrady."
+ },
+ {
+  "product": "KER-03",
+  "name": "Květa M.",
+  "rating": 5,
+  "date": "2026-11-14T09:09:00+0100",
+  "text": "Květináč s podmiskou je dobře udělaný, terakota hezky sedí k bylinkám."
+ },
+ {
+  "product": "KER-06",
+  "name": "Irena B.",
+  "rating": 5,
+  "date": "2026-12-02T14:53:00+0100",
+  "text": "Ručně foukané sklo má drobné bublinky, ale vypadá živě. Je opravdu tenké, opatrně."
+ },
+ {
+  "product": "KUC-01",
+  "name": "Marek D.",
+  "rating": 4,
+  "date": "2026-06-14T19:35:00+0100",
+  "text": "Je těžší než bukové, ale stabilní. Na ryby ho nepoužívám."
+ },
+ {
+  "product": "KUC-01",
+  "name": "Alžběta R.",
+  "rating": 5,
+  "date": "2026-08-11T21:55:00+0100",
+  "text": "Prkénko z ořechu je hladké a nevadí mu nůž. Občas ho natírám olejem."
+ },
+ {
+  "product": "KUC-03",
+  "name": "Jarmila K.",
+  "rating": 5,
+  "date": "2026-08-27T13:25:00+0100",
+  "text": "Lněná zástěra je dlouhá, popruh se dá nastavit. Po vyprání je měkčí."
+ },
+ {
+  "product": "KUC-05",
+  "name": "Renata O.",
+  "rating": 4,
+  "date": "2026-06-26T13:03:00+0100",
+  "text": "Ostrý, dobře vyvážený. Do myčky nedávám, jen ručně."
+ },
+ {
+  "product": "KUC-05",
+  "name": "Pavel H.",
+  "rating": 5,
+  "date": "2026-08-27T08:30:00+0100",
+  "text": "Nůž na chleba drží ostří, pečivo krájí bez drcení. Rukojeť sedí dobře v ruce."
+ },
+ {
+  "product": "KUC-08",
+  "name": "Silvie T.",
+  "rating": 4,
+  "date": "2026-10-18T08:13:00+0100",
+  "text": "Korkové podtácky nepropustí vlhkost a nesklouzávají. Po půl roce okraje nepopraskaly."
+ },
+ {
+  "product": "NAD-02",
+  "name": "Zdeněk F.",
+  "rating": 5,
+  "date": "2026-07-08T09:16:00+0100",
+  "text": "Hrnek z kameniny drží teplo dlouho, ucho je dost velké na dva prsty. Mám pistáciový."
+ },
+ {
+  "product": "NAD-02",
+  "name": "Dagmar V.",
+  "rating": 4,
+  "date": "2026-09-24T07:09:00+0100",
+  "text": "Hezká glazura, hrnek vydržel myčku. Je těžší než porcelánový."
+ },
+ {
+  "product": "NAD-03",
+  "name": "Vít K.",
+  "rating": 4,
+  "date": "2026-07-02T16:20:00+0100",
+  "text": "Pěkný porcelán, pro espresso větší, než jsem čekal."
+ },
+ {
+  "product": "NAD-03",
+  "name": "Eva Š.",
+  "rating": 5,
+  "date": "2026-08-20T15:23:00+0100",
+  "text": "Šálky jsou tenké, ale pevné. Sada se vešla do kuchyňské skříňky."
+ },
+ {
+  "product": "NAD-05",
+  "name": "Ladislav N.",
+  "rating": 4,
+  "date": "2026-11-03T18:54:00+0100",
+  "text": "Šest sklenic na vodu, tlusté dno, vydržely myčku. Okraj je silnější, než jsem čekal."
+ },
+ {
+  "product": "NAD-08",
+  "name": "Josef B.",
+  "rating": 5,
+  "date": "2026-06-15T18:03:00+0100",
+  "text": "Porcelán je hladký, po půl roce bez škrábanců."
+ },
+ {
+  "product": "NAD-08",
+  "name": "Petra L.",
+  "rating": 5,
+  "date": "2026-07-27T16:41:00+0100",
+  "text": "Miska na müsli má správnou velikost na snídani a pěkně sedí v ruce."
+ },
+ {
+  "product": "PSA-01",
+  "name": "Hynek M.",
+  "rating": 5,
+  "date": "2026-09-03T16:01:00+0100",
+  "text": "Plnicí pero píše plynule bez přerušování. Plnění patronou je jednoduché."
+ },
+ {
+  "product": "PSA-01",
+  "name": "Alexandra B.",
+  "rating": 3,
+  "date": "2026-11-17T20:13:00+0100",
+  "text": "Pěkné, ale je těžší, než jsem čekala. Po delším psaní mě bolí ruka."
+ },
+ {
+  "product": "PSA-04",
+  "name": "Tereza N.",
+  "rating": 4,
+  "date": "2026-06-26T11:22:00+0100",
+  "text": "Podložka drží na místě. Po půl roce má lehce tmavší okraje."
+ },
+ {
+  "product": "PSA-04",
+  "name": "Roman E.",
+  "rating": 5,
+  "date": "2026-07-01T13:09:00+0100",
+  "text": "Kožená podložka je velká, pod myš i klávesnici. Prvních pár dní voní po kůži."
+ },
+ {
+  "product": "PSA-05",
+  "name": "Vojtěch K.",
+  "rating": 5,
+  "date": "2026-07-04T12:30:00+0100",
+  "text": "Stolní lampa má dobré světlo na čtení, rameno drží polohu. Kabel je dlouhý 1,5 m."
+ },
+ {
+  "product": "SAT-01",
+  "name": "Libor B.",
+  "rating": 4,
+  "date": "2026-07-12T19:56:00+0100",
+  "text": "Je trochu užší, na hlavu 58 cm je akorát. Nekouše."
+ },
+ {
+  "product": "SAT-01",
+  "name": "Gabriela F.",
+  "rating": 5,
+  "date": "2026-11-16T19:35:00+0100",
+  "text": "Vlněná čepice sedí pevně a neklouže, mandarinková je opravdu oranžová."
+ },
+ {
+  "product": "SAT-03",
+  "name": "Anežka D.",
+  "rating": 5,
+  "date": "2026-09-16T12:44:00+0100",
+  "text": "Kašmírový šál je jemný a neškrábe v krku. Rozměr stačí na dvě smyčky."
+ },
+ {
+  "product": "SAT-04",
+  "name": "Štěpán H.",
+  "rating": 4,
+  "date": "2026-09-07T16:31:00+0100",
+  "text": "Kšiltovka s nastavitelným pásem, hodí se na kolo. Černá nebledne."
+ },
+ {
+  "product": "SPE-01",
+  "name": "Markéta R.",
+  "rating": 5,
+  "date": "2026-07-10T19:29:00+0100",
+  "text": "Kroužky mají průměr asi 2 cm, lehké a nedráždí uši. Uzávěr drží."
+ },
+ {
+  "product": "SPE-01",
+  "name": "Nikola P.",
+  "rating": 4,
+  "date": "2026-11-18T20:05:00+0100",
+  "text": "Pěkné, jednoduché. Po týdnu nošení lehce potemněly, stříbro přeleštila utěrka."
+ },
+ {
+  "product": "SPE-04",
+  "name": "Andrea S.",
+  "rating": 5,
+  "date": "2026-09-27T14:44:00+0100",
+  "text": "Velikost 54 sedí přesně. Prsten je úzký a vhodný pro každodenní nošení."
+ },
+ {
+  "product": "SPE-06",
+  "name": "Monika Č.",
+  "rating": 5,
+  "date": "2026-06-18T08:03:00+0100",
+  "text": "Perla je malá a nenápadná, řetízek dostatečně dlouhý. Dárek pro maminku, líbil se jí."
+ },
+ {
+  "product": "SPE-06",
+  "name": "Daniel W.",
+  "rating": 4,
+  "date": "2026-09-17T17:36:00+0100",
+  "text": "Balení je hezké, přívěsek odpovídá fotografiím. Řetízek mi přišel trochu tenký."
+ },
+ {
+  "product": "SPE-07",
+  "name": "Jan Ř.",
+  "rating": 4,
+  "date": "2026-06-14T20:28:00+0100",
+  "text": "Hodinky z nerezové oceli jsou lehké, ciferník čitelný. Řemínek se dá zkrátit."
+ },
+ {
+  "product": "SVE-01",
+  "name": "Jiří L.",
+  "rating": 4,
+  "date": "2026-06-27T17:37:00+0100",
+  "text": "Hřeje v kanceláři dobře a nepotím se v něm. Rukávy bych uvítal o trochu delší."
+ },
+ {
+  "product": "SVE-01",
+  "name": "Marie T.",
+  "rating": 5,
+  "date": "2026-07-14T08:14:00+0100",
+  "text": "Merino nekousá ani na holé kůži. Po třech týdnech nošení žádné žmolky."
+ },
+ {
+  "product": "SVE-01",
+  "name": "Alena R.",
+  "rating": 5,
+  "date": "2026-11-20T16:37:00+0100",
+  "text": "Praní v pračce na vlnu zvládl bez problému, tvar zůstal."
+ },
+ {
+  "product": "SVE-02",
+  "name": "David M.",
+  "rating": 5,
+  "date": "2026-08-26T07:14:00+0100",
+  "text": "Těžká bavlna, mikina je pořádně hrubá a vydrží. Kapuce má šňůrky, které nepadají ven."
+ },
+ {
+  "product": "SVE-02",
+  "name": "Hana Z.",
+  "rating": 3,
+  "date": "2026-11-24T15:54:00+0100",
+  "text": "Kvalitní, ale je větší, než jsem čekala. Vracet jsem nechtěla, tak nosím jako oversize."
+ },
+ {
+  "product": "SVE-04",
+  "name": "Veronika J.",
+  "rating": 5,
+  "date": "2026-11-01T11:26:00+0100",
+  "text": "Rolák není hrubý na krku, ani když ho mám celý den. Střih je rovný a krk nestahuje."
+ },
+ {
+  "product": "SVE-06",
+  "name": "Zuzana O.",
+  "rating": 5,
+  "date": "2026-07-12T11:35:00+0100",
+  "text": "Dárek pro tátu, nosí ho od října každý víkend na chalupě."
+ },
+ {
+  "product": "SVE-06",
+  "name": "Radek F.",
+  "rating": 4,
+  "date": "2026-10-30T15:07:00+0100",
+  "text": "Vzor je hezky zpracovaný a vlna dost hřeje. Zpočátku trochu škrábe, po prvním praní lepší."
+ },
+ {
+  "product": "SVI-01",
+  "name": "Pavlína K.",
+  "rating": 5,
+  "date": "2026-08-13T13:35:00+0100",
+  "text": "Svíčka hoří rovnoměrně asi čtyřicet hodin, vůně je jemná a nepřebije místnost."
+ },
+ {
+  "product": "SVI-01",
+  "name": "Ondřej T.",
+  "rating": 4,
+  "date": "2026-09-25T21:08:00+0100",
+  "text": "Sklenice jde po dohoření použít jako kelímek. Vůně je slabší, než jsem čekal."
+ },
+ {
+  "product": "SVI-02",
+  "name": "Věra S.",
+  "rating": 5,
+  "date": "2026-08-17T20:35:00+0100",
+  "text": "Mosaz je matná, svícen stojí stabilně. Stačí občas otřít suchým hadříkem."
+ },
+ {
+  "product": "SVI-05",
+  "name": "Natálie D.",
+  "rating": 4,
+  "date": "2026-09-25T18:26:00+0100",
+  "text": "Keramický svícen s glazurou, drobné nerovnosti u hrany patří k ruční výrobě."
+ },
+ {
+  "product": "TAS-01",
+  "name": "Ivana M.",
+  "rating": 4,
+  "date": "2026-09-09T18:28:00+0100",
+  "text": "Pásek je pevný, rukojeti se pohodlně drží. Do vnitřní kapsy se telefon vejde těsně."
+ },
+ {
+  "product": "TAS-01",
+  "name": "Klára V.",
+  "rating": 5,
+  "date": "2026-09-20T15:31:00+0100",
+  "text": "Kůže voní jen mírně a podšívka je pevná. Vejde se mi A4 desky i peněženka."
+ },
+ {
+  "product": "TAS-02",
+  "name": "Petra Š.",
+  "rating": 5,
+  "date": "2026-09-23T16:04:00+0100",
+  "text": "Plátno je pevné, v nákupu s lahvemi nic nepovolilo. Mám třešňovou, barva je sytá."
+ },
+ {
+  "product": "TAS-02",
+  "name": "Lenka T.",
+  "rating": 4,
+  "date": "2026-11-05T15:26:00+0100",
+  "text": "Pohodlný shopper do města, na popruhu ale chybí zip na kapse uvnitř."
+ },
+ {
+  "product": "TAS-03",
+  "name": "Marek Z.",
+  "rating": 5,
+  "date": "2026-10-24T19:21:00+0100",
+  "text": "Do batohu se vejde notebook 15 palců a láhev. Zip je kvalitní, kobaltová barva se nepráší."
+ },
+ {
+  "product": "TAS-03",
+  "name": "Tereza K.",
+  "rating": 4,
+  "date": "2026-10-28T21:31:00+0100",
+  "text": "Nosím denně do práce, popruhy jsou měkké. Zadní stěna by mohla být lépe vyztužená."
+ },
+ {
+  "product": "TAS-07",
+  "name": "Šimon A.",
+  "rating": 5,
+  "date": "2026-08-20T07:42:00+0100",
+  "text": "Peněženka má osm slotů na karty a kapsu na mince. Kůže po měsíci přirozeně potemněla."
+ },
+ {
+  "product": "TEX-01",
+  "name": "Josef K.",
+  "rating": 4,
+  "date": "2026-06-17T12:01:00+0100",
+  "text": "Dobře drží tvar, jen se musí žehlit. Mám dva do obýváku."
+ },
+ {
+  "product": "TEX-01",
+  "name": "Radka M.",
+  "rating": 5,
+  "date": "2026-09-24T18:24:00+0100",
+  "text": "Povlak z lnu se skrytým zipem vzadu, mechová barva odpovídá fotce. Po vyprání měkčí."
+ },
+ {
+  "product": "TEX-02",
+  "name": "Milan V.",
+  "rating": 3,
+  "date": "2026-07-02T08:31:00+0100",
+  "text": "Deka je kvalitní, rozměr ale menší, než jsem čekal. Pro dva lidi na gauči nestačí."
+ },
+ {
+  "product": "TEX-02",
+  "name": "Soňa L.",
+  "rating": 5,
+  "date": "2026-08-09T12:10:00+0100",
+  "text": "Vlněná deka hřeje, ale není těžká. Pár dní voní po vlně, pak odezní."
+ },
+ {
+  "product": "TEX-04",
+  "name": "Iveta N.",
+  "rating": 5,
+  "date": "2026-11-20T10:49:00+0100",
+  "text": "Lněné povlečení se po třetím praní zjemnilo. V létě chladí, v zimě se dá přikrýt dekou."
+ },
+ {
+  "product": "TEX-06",
+  "name": "Eliška B.",
+  "rating": 5,
+  "date": "2026-09-23T09:47:00+0100",
+  "text": "Froté ručník je hustý a rychle schne. Kouřově modrá barva se nepřebarvila."
+ },
+ {
+  "product": "TEX-06",
+  "name": "Robert J.",
+  "rating": 4,
+  "date": "2026-10-03T13:25:00+0100",
+  "text": "Savý a nechlupí se. Po praní s ostatními barvami zůstal bez změny."
+ },
+ {
+  "product": "TEX-08",
+  "name": "Helena T.",
+  "rating": 4,
+  "date": "2026-07-31T08:10:00+0100",
+  "text": "Kobereček nesklouzne na dlaždicích, v pračce při 40 stupních v pořádku."
+ },
+ {
+  "product": "TRK-01",
+  "name": "Petr S.",
+  "rating": 4,
+  "date": "2026-06-22T07:04:00+0100",
+  "text": "Pěkné základní tričko, jen výstřih je o něco užší, než jsem čekal. Materiál ale příjemný."
+ },
+ {
+  "product": "TRK-01",
+  "name": "Lucie H.",
+  "rating": 4,
+  "date": "2026-07-21T08:23:00+0100",
+  "text": "Koupila jsem dvě, jedna se po praní na 40 stupňů srazila asi o centimetr. Jinak spokojená."
+ },
+ {
+  "product": "TRK-01",
+  "name": "Jana K.",
+  "rating": 5,
+  "date": "2026-09-14T09:25:00+0100",
+  "text": "Bavlna je měkká a po třech praních se netahá do délky. Beru velikost M, sedí přesně podle tabulky."
+ },
+ {
+  "product": "TRK-02",
+  "name": "Martin V.",
+  "rating": 5,
+  "date": "2026-07-09T07:58:00+0100",
+  "text": "Len je chladivý a v horku nelepí. Po vyprání je potřeba žehlit, ale to k lnu patří."
+ },
+ {
+  "product": "TRK-02",
+  "name": "Eva N.",
+  "rating": 4,
+  "date": "2026-07-29T10:02:00+0100",
+  "text": "Střih je volnější, XS mi vyšlo trochu velké. Střih je volný a dobře větrá."
+ },
+ {
+  "product": "TRK-04",
+  "name": "Tomáš B.",
+  "rating": 5,
+  "date": "2026-11-13T13:26:00+0100",
+  "text": "Límec drží tvar i po několika prádlech. Rukávy mají správnou délku na 183 cm."
+ },
+ {
+  "product": "TRK-04",
+  "name": "Kateřina D.",
+  "rating": 3,
+  "date": "2026-11-18T10:05:00+0100",
+  "text": "Košile je pěkná, ale knoflíky držely slabě a jeden jsem musela přišít."
+ },
+ {
+  "product": "TRK-06",
+  "name": "Ondřej P.",
+  "rating": 4,
+  "date": "2026-07-17T13:03:00+0100",
+  "text": "Piqué je hustší, než jsem čekal, hodí se i na chladnější dny. Na mě M, 178 cm a 75 kg."
+ },
+ {
+  "product": "ZAP-01",
+  "name": "Jindřiška P.",
+  "rating": 5,
+  "date": "2026-08-15T09:07:00+0100",
+  "text": "Papír v zápisníku je hladký, inkoust z pera neprosakuje. Linky nejsou příliš husté."
+ },
+ {
+  "product": "ZAP-01",
+  "name": "Matěj S.",
+  "rating": 4,
+  "date": "2026-09-09T16:03:00+0100",
+  "text": "Vazba drží a stránky se dobře otevírají naplocho. Mohl by mít kapsu vzadu."
+ },
+ {
+  "product": "ZAP-02",
+  "name": "Ivana R.",
+  "rating": 5,
+  "date": "2026-11-09T07:36:00+0100",
+  "text": "Plátěná vazba v kobaltové barvě je pěkná. Papír je krémový, příjemný na psaní."
+ },
+ {
+  "product": "ZAP-03",
+  "name": "Dominik Ž.",
+  "rating": 4,
+  "date": "2026-10-28T15:06:00+0100",
+  "text": "Diář má týdenní přehled, místo na poznámky vpravo. Gumička drží."
+ }
+]

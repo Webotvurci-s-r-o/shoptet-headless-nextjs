@@ -1,0 +1,109 @@
+/* Typography for sanitized admin HTML (pages, articles). Scoped to .prose-shop, uses only semantic tokens.
+   Measure: 42 rem at 17-18 px is about 65-75 characters. */
+.prose-shop {
+  max-width: var(--container-prose);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--c-ink);
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+@media (min-width: 56rem) { .prose-shop { font-size: 1.125rem; } }
+.prose-shop > :first-child { margin-top: 0; }
+.prose-shop > :last-child { margin-bottom: 0; }
+
+.prose-shop p, .prose-shop ul, .prose-shop ol, .prose-shop blockquote, .prose-shop figure, .prose-shop dl, .prose-shop pre { margin-block: 0 1.15em; }
+.prose-shop p { text-wrap: pretty; }
+.prose-shop strong { font-weight: 600; }
+.prose-shop small { font-size: 0.875em; color: var(--c-ink-2); }
+.prose-shop mark { background: var(--c-line); color: inherit; padding: 0 0.2em; border-radius: 3px; }
+.prose-shop code { font-size: 0.9em; background: var(--c-paper-2); border-radius: 4px; padding: 0.1em 0.35em; }
+.prose-shop sup, .prose-shop sub { line-height: 0; }
+
+/* lead paragraph */
+.prose-shop .perex, .prose-shop .lead { font-size: 1.25em; line-height: 1.55; color: var(--c-ink-2); margin-bottom: 1.5em; text-wrap: pretty; }
+
+/* headings: text titles (Archivo 500) */
+.prose-shop h2, .prose-shop h3, .prose-shop h4 { color: var(--c-ink); scroll-margin-top: calc(var(--spacing-header) + 1.5rem); }
+.prose-shop h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; margin: 2.2em 0 0.6em; padding-top: 0.15em; position: relative; }
+.prose-shop h3 { font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); line-height: 1.25; margin: 1.9em 0 0.5em; }
+.prose-shop h4, .prose-shop h5, .prose-shop h6 { font-family: var(--font-sans); font-weight: 600; font-size: 1.0625em; letter-spacing: 0; line-height: 1.35; margin: 1.6em 0 0.4em; font-variation-settings: normal; }
+
+/* links */
+.prose-shop a { color: var(--c-accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in oklab, var(--c-accent) 45%, transparent); transition: text-decoration-color var(--duration-fast), color var(--duration-fast); }
+.prose-shop a:hover { color: var(--c-accent-hover); text-decoration-color: currentColor; }
+
+/* lists: accent bullets, display numerals */
+.prose-shop ul, .prose-shop ol { padding-left: 1.4em; }
+.prose-shop ul { list-style: disc; }
+.prose-shop li { margin-block: 0.4em; padding-left: 0.2em; }
+.prose-shop li > ul, .prose-shop li > ol { margin-block: 0.4em 0; }
+.prose-shop ul > li::marker { color: var(--c-accent); font-size: 1.1em; }
+.prose-shop ol { list-style: none; counter-reset: prose-ol; padding-left: 0; }
+.prose-shop ol > li { counter-increment: prose-ol; position: relative; padding-left: 2.6rem; min-height: 2rem; }
+.prose-shop ol > li::before { content: counter(prose-ol); position: absolute; left: 0; top: 0.05em; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  font: 600 1rem/1 var(--font-sans); background: var(--c-paper-2); color: var(--c-ink); }
+.prose-shop dt { font-weight: 600; }
+.prose-shop dd { margin: 0 0 0.8em; color: var(--c-ink-2); }
+
+/* quote */
+.prose-shop blockquote { margin-inline: 0; padding: 0.4em 0 0.4em 1.3rem; border-left: 2px solid var(--c-ink); font-size: 1.15em; line-height: 1.5; color: var(--c-ink); }
+.prose-shop blockquote p:last-child { margin-bottom: 0; }
+.prose-shop blockquote cite { display: block; margin-top: 0.5em; font-size: 0.8em; font-style: normal; color: var(--c-ink-3); }
+.prose-shop .note { padding: 1rem 1.25rem; border-radius: var(--radius-panel); background: var(--c-paper-2); border: 1px solid var(--c-line); font-size: 0.95em; }
+
+/* rule: a plain hairline */
+.prose-shop hr { border: 0; height: 1px; background: var(--c-line); margin: 2.6em 0; overflow: visible; position: relative; }
+
+/* images */
+.prose-shop img { max-width: 100%; height: auto; border-radius: var(--radius-panel); }
+.prose-shop figure { margin-inline: 0; }
+.prose-shop figcaption { margin-top: 0.5em; font-size: 0.875em; color: var(--c-ink-3); }
+
+/* tables: the wrapper is the only thing that scrolls sideways. Striped rows, sticky first column. */
+.prose-shop .prose-table { margin-block: 1.6em 2em; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--c-line); border-radius: var(--radius-panel); background: var(--c-paper);
+  /* scroll shadows appear only on the side that still has content */
+  background-image: linear-gradient(to right, var(--c-paper), var(--c-paper)), linear-gradient(to right, var(--c-paper), var(--c-paper)), linear-gradient(to right, rgb(22 23 58 / 0.18), transparent), linear-gradient(to left, rgb(22 23 58 / 0.18), transparent);
+  background-position: left center, right center, left center, right center; background-repeat: no-repeat; background-size: 1.5rem 100%, 1.5rem 100%, 0.9rem 100%, 0.9rem 100%; background-attachment: local, local, scroll, scroll; }
+.prose-shop .prose-table:focus-visible { outline-offset: 2px; }
+.prose-shop table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.prose-shop caption { caption-side: top; text-align: left; padding: 0.9rem 1rem 0; font-weight: 600; }
+.prose-shop th, .prose-shop td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+.prose-shop thead th { position: sticky; top: 0; background: var(--c-paper-2); color: var(--c-ink); font-weight: 600; font-size: 0.875rem; white-space: nowrap; border-bottom: 0; }
+.prose-shop tbody tr:nth-child(even) > * { background: var(--c-paper-2); }
+.prose-shop tbody tr:last-child > * { border-bottom: 0; }
+.prose-shop tbody tr:hover > * { background: var(--c-paper-2); }
+.prose-shop tbody td:first-child, .prose-shop tbody th:first-child { font-weight: 600; white-space: nowrap; position: sticky; left: 0; background: var(--c-paper); z-index: 1; box-shadow: 1px 0 0 var(--c-line); }
+.prose-shop tbody tr:nth-child(even) > td:first-child, .prose-shop tbody tr:nth-child(even) > th:first-child { background: var(--c-paper-2); }
+.prose-shop thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.prose-shop th[scope="row"] { font-weight: 600; }
+@media (max-width: 40rem) {
+  .prose-shop table { font-size: 0.875rem; }
+  .prose-shop th, .prose-shop td { padding: 0.7rem 0.8rem; }
+  .prose-shop .prose-table table { min-width: 34rem; }
+}
+
+/* FAQ accordion: <details class="faq"><summary>…</summary><div class="faq-body">…</div></details> */
+.prose-shop details.faq { border-bottom: 1px solid var(--c-line); margin: 0; }
+.prose-shop details.faq:first-of-type { border-top: 1px solid var(--c-line); }
+.prose-shop details.faq > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 0.9rem 0; cursor: pointer;
+  font: 600 1.0625rem/1.35 var(--font-sans); color: var(--c-ink); }
+.prose-shop details.faq > summary::-webkit-details-marker { display: none; }
+.prose-shop details.faq > summary::after { content: ""; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1.5px solid var(--c-line);
+  background: linear-gradient(currentColor, currentColor) center / 0.85rem 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 0.85rem no-repeat;
+  color: var(--c-ink); transition: rotate var(--duration-base) var(--ease-out), background-color var(--duration-fast), border-color var(--duration-fast); }
+.prose-shop details.faq > summary:hover::after { border-color: var(--c-ink); }
+.prose-shop details.faq[open] > summary::after { rotate: 45deg; background-color: var(--c-ink); border-color: var(--c-ink); color: var(--c-paper); }
+.prose-shop details.faq > summary:focus-visible { outline-offset: -2px; border-radius: var(--radius-control); }
+.prose-shop .faq-body { padding: 0 3.25rem 0.9rem 0; color: var(--c-ink-2); }
+.prose-shop .faq-body > :last-child { margin-bottom: 0.4em; }
+.prose-shop details.faq[open] .faq-body { animation: faq-open var(--duration-base) var(--ease-out); }
+@keyframes faq-open { from { opacity: 0; translate: 0 -4px; } }
+
+/* plain <details> from the admin keeps the browser disclosure */
+.prose-shop details:not(.faq) { border: 1px solid var(--c-line); border-radius: var(--radius-control); padding: 0.75rem 1rem; margin-bottom: 1em; }
+.prose-shop details:not(.faq) > summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
+
+
+/* Short cells stay on one line; only the last column may wrap (size tables read as a grid). */
+.prose-shop .prose-table td:not(:last-child) { white-space: nowrap; }

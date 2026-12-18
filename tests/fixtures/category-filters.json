@@ -1,0 +1,99 @@
+{
+ "filteredCategoryProducts": {
+  "sortOptions": [
+   {
+    "id": "-priority",
+    "code": "-priority",
+    "label": "We recommend",
+    "isSelected": true
+   },
+   {
+    "id": "price",
+    "code": "price",
+    "label": "Least expensive",
+    "isSelected": false
+   },
+   {
+    "id": "-price",
+    "code": "-price",
+    "label": "Most expensive",
+    "isSelected": false
+   },
+   {
+    "id": "bestseller",
+    "code": "bestseller",
+    "label": "Bestsellers",
+    "isSelected": false
+   },
+   {
+    "id": "name",
+    "code": "name",
+    "label": "Alphabetically",
+    "isSelected": false
+   }
+  ],
+  "filters": {
+   "price": {
+    "label": "Price",
+    "range": {
+     "min": {
+      "amount": "50.00",
+      "currencyCode": "CZK"
+     },
+     "max": {
+      "amount": "999.00",
+      "currencyCode": "CZK"
+     }
+    },
+    "selectedRange": null
+   },
+   "inStock": {
+    "values": [
+     {
+      "id": "in-stock",
+      "label": "In stock",
+      "productCount": 1,
+      "isSelected": false
+     }
+    ]
+   },
+   "flags": {
+    "id": "flags",
+    "label": "Flags",
+    "values": [
+     {
+      "id": "2",
+      "label": "Novinka",
+      "productCount": 1,
+      "isSelected": false
+     },
+     {
+      "id": "3",
+      "label": "Tip",
+      "productCount": 2,
+      "isSelected": false
+     },
+     {
+      "id": "8",
+      "label": "Výprodej",
+      "productCount": 1,
+      "isSelected": false
+     }
+    ]
+   },
+   "brands": {
+    "id": "brands",
+    "label": "Manufacturer",
+    "values": [
+     {
+      "id": "25",
+      "label": "Linteo",
+      "productCount": 1,
+      "isSelected": false
+     }
+    ]
+   },
+   "parametric": []
+  }
+ }
+}

@@ -1,0 +1,1129 @@
+{
+"Bavlněný přehoz": {
+"code": "TEX-03",
+"variants": []
+},
+"Bavlněný šátek": {
+"code": "SAT-02",
+"variants": [
+{
+"code": "SAT-02-CHERRY",
+"color": {
+"cs": "třešňová",
+"en": "Cherry",
+"key": "cherry"
+}
+},
+{
+"code": "SAT-02-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "SAT-02-ECRU",
+"color": {
+"cs": "režná",
+"en": "Ecru",
+"key": "ecru"
+}
+}
+]
+},
+"Bomber": {
+"code": "BUN-07",
+"variants": [
+{
+"code": "BUN-07-S"
+},
+{
+"code": "BUN-07-M"
+},
+{
+"code": "BUN-07-L"
+},
+{
+"code": "BUN-07-XL"
+}
+]
+},
+"Bunda coach": {
+"code": "BUN-02",
+"variants": [
+{
+"code": "BUN-02-S"
+},
+{
+"code": "BUN-02-M"
+},
+{
+"code": "BUN-02-L"
+},
+{
+"code": "BUN-02-XL"
+},
+{
+"code": "BUN-02-XXL"
+}
+]
+},
+"Běhoun z juty": {
+"code": "TEX-05",
+"variants": []
+},
+"Cestovní taška weekender": {
+"code": "TAS-05",
+"variants": []
+},
+"Dekorační mísa": {
+"code": "KER-04",
+"variants": []
+},
+"Diář 2027": {
+"code": "ZAP-03",
+"variants": []
+},
+"Dřevěné vařečky, 3 kusy": {
+"code": "KUC-02",
+"variants": []
+},
+"Džbán": {
+"code": "NAD-07",
+"variants": []
+},
+"Džínová bunda": {
+"code": "BUN-05",
+"variants": [
+{
+"code": "BUN-05-S"
+},
+{
+"code": "BUN-05-M"
+},
+{
+"code": "BUN-05-L"
+},
+{
+"code": "BUN-05-XL"
+}
+]
+},
+"Džíny rovný střih": {
+"code": "KAL-03",
+"variants": [
+{
+"code": "KAL-03-S"
+},
+{
+"code": "KAL-03-M"
+},
+{
+"code": "KAL-03-L"
+},
+{
+"code": "KAL-03-XL"
+},
+{
+"code": "KAL-03-XXL"
+}
+]
+},
+"Fleecová bunda": {
+"code": "BUN-06",
+"variants": [
+{
+"code": "BUN-06-S"
+},
+{
+"code": "BUN-06-M"
+},
+{
+"code": "BUN-06-L"
+},
+{
+"code": "BUN-06-XL"
+},
+{
+"code": "BUN-06-XXL"
+}
+]
+},
+"Froté ručník": {
+"code": "TEX-06",
+"variants": [
+{
+"code": "TEX-06-ECRU",
+"color": {
+"cs": "režná",
+"en": "Ecru",
+"key": "ecru"
+}
+},
+{
+"code": "TEX-06-TERRACOTTA",
+"color": {
+"cs": "terakota",
+"en": "Terracotta",
+"key": "terracotta"
+}
+},
+{
+"code": "TEX-06-SMOKY",
+"color": {
+"cs": "kouřově modrá",
+"en": "Smoky blue",
+"key": "smoky"
+}
+}
+]
+},
+"Halenka s volánem": {
+"code": "TRK-05",
+"variants": [
+{
+"code": "TRK-05-XS"
+},
+{
+"code": "TRK-05-S"
+},
+{
+"code": "TRK-05-M"
+},
+{
+"code": "TRK-05-L"
+}
+]
+},
+"Hodinky s ručičkami": {
+"code": "SPE-07",
+"variants": []
+},
+"Hrnek z kameniny": {
+"code": "NAD-02",
+"variants": [
+{
+"code": "NAD-02-ENAMEL",
+"color": {
+"cs": "smaltová modrá",
+"en": "Enamel blue",
+"key": "enamel"
+}
+},
+{
+"code": "NAD-02-TOMATO",
+"color": {
+"cs": "rajčatová",
+"en": "Tomato",
+"key": "tomato"
+}
+},
+{
+"code": "NAD-02-PISTACHIO",
+"color": {
+"cs": "pistáciová",
+"en": "Pistachio",
+"key": "pistachio"
+}
+}
+]
+},
+"Kalhoty chino": {
+"code": "KAL-02",
+"variants": [
+{
+"code": "KAL-02-S"
+},
+{
+"code": "KAL-02-M"
+},
+{
+"code": "KAL-02-L"
+},
+{
+"code": "KAL-02-XL"
+},
+{
+"code": "KAL-02-XXL"
+}
+]
+},
+"Karafa na vodu": {
+"code": "NAD-06",
+"variants": []
+},
+"Kašmírový šál": {
+"code": "SAT-03",
+"variants": []
+},
+"Keramický svícen": {
+"code": "SVI-05",
+"variants": []
+},
+"Konvice na čaj": {
+"code": "KUC-07",
+"variants": []
+},
+"Korkové podtácky, 4 kusy": {
+"code": "KUC-08",
+"variants": []
+},
+"Koupelnový kobereček": {
+"code": "TEX-08",
+"variants": []
+},
+"Kovové záložky, 3 kusy": {
+"code": "ZAP-07",
+"variants": []
+},
+"Kovový stojan na tužky": {
+"code": "PSA-03",
+"variants": []
+},
+"Košile oxford": {
+"code": "TRK-04",
+"variants": [
+{
+"code": "TRK-04-S"
+},
+{
+"code": "TRK-04-M"
+},
+{
+"code": "TRK-04-L"
+},
+{
+"code": "TRK-04-XL"
+},
+{
+"code": "TRK-04-XXL"
+}
+]
+},
+"Kožená kabelka": {
+"code": "TAS-01",
+"variants": []
+},
+"Kožená peněženka": {
+"code": "TAS-07",
+"variants": []
+},
+"Kožená podložka na stůl": {
+"code": "PSA-04",
+"variants": []
+},
+"Kožené rukavice": {
+"code": "SAT-05",
+"variants": []
+},
+"Kožený náramek": {
+"code": "SPE-03",
+"variants": []
+},
+"Květináč s podmiskou": {
+"code": "KER-03",
+"variants": [
+{
+"code": "KER-03-TERRACOTTA",
+"color": {
+"cs": "terakota",
+"en": "Terracotta",
+"key": "terracotta"
+}
+},
+{
+"code": "KER-03-MOSS",
+"color": {
+"cs": "mechová",
+"en": "Moss",
+"key": "moss"
+}
+},
+{
+"code": "KER-03-OCHRE",
+"color": {
+"cs": "okrová",
+"en": "Ochre",
+"key": "ochre"
+}
+}
+]
+},
+"Kónické svíčky, 4 kusy": {
+"code": "SVI-07",
+"variants": []
+},
+"Kšiltovka": {
+"code": "SAT-04",
+"variants": [
+{
+"code": "SAT-04-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "SAT-04-BLACK",
+"color": {
+"cs": "černá",
+"en": "Black",
+"key": "black"
+}
+},
+{
+"code": "SAT-04-TANGERINE",
+"color": {
+"cs": "mandarinková",
+"en": "Tangerine",
+"key": "tangerine"
+}
+}
+]
+},
+"Ledvinka": {
+"code": "TAS-04",
+"variants": []
+},
+"Lněná košile": {
+"code": "TRK-02",
+"variants": [
+{
+"code": "TRK-02-XS"
+},
+{
+"code": "TRK-02-S"
+},
+{
+"code": "TRK-02-M"
+},
+{
+"code": "TRK-02-L"
+},
+{
+"code": "TRK-02-XL"
+},
+{
+"code": "TRK-02-XXL"
+}
+]
+},
+"Lněná zástěra": {
+"code": "KUC-03",
+"variants": []
+},
+"Lněné kalhoty": {
+"code": "KAL-01",
+"variants": [
+{
+"code": "KAL-01-XS"
+},
+{
+"code": "KAL-01-S"
+},
+{
+"code": "KAL-01-M"
+},
+{
+"code": "KAL-01-L"
+},
+{
+"code": "KAL-01-XL"
+}
+]
+},
+"Lněné povlečení": {
+"code": "TEX-04",
+"variants": []
+},
+"Lněné šortky": {
+"code": "KAL-07",
+"variants": [
+{
+"code": "KAL-07-XS"
+},
+{
+"code": "KAL-07-S"
+},
+{
+"code": "KAL-07-M"
+},
+{
+"code": "KAL-07-L"
+},
+{
+"code": "KAL-07-XL"
+}
+]
+},
+"Lněný povlak na polštář": {
+"code": "TEX-01",
+"variants": [
+{
+"code": "TEX-01-TERRACOTTA",
+"color": {
+"cs": "terakota",
+"en": "Terracotta",
+"key": "terracotta"
+}
+},
+{
+"code": "TEX-01-MOSS",
+"color": {
+"cs": "mechová",
+"en": "Moss",
+"key": "moss"
+}
+},
+{
+"code": "TEX-01-SMOKY",
+"color": {
+"cs": "kouřově modrá",
+"en": "Smoky blue",
+"key": "smoky"
+}
+}
+]
+},
+"Lucerna": {
+"code": "SVI-06",
+"variants": []
+},
+"Manšestrové kalhoty": {
+"code": "KAL-05",
+"variants": [
+{
+"code": "KAL-05-S"
+},
+{
+"code": "KAL-05-M"
+},
+{
+"code": "KAL-05-L"
+},
+{
+"code": "KAL-05-XL"
+}
+]
+},
+"Mikina na zip": {
+"code": "SVE-05",
+"variants": [
+{
+"code": "SVE-05-S"
+},
+{
+"code": "SVE-05-M"
+},
+{
+"code": "SVE-05-L"
+},
+{
+"code": "SVE-05-XL"
+},
+{
+"code": "SVE-05-XXL"
+}
+]
+},
+"Mikina s kapucí z těžké bavlny": {
+"code": "SVE-02",
+"variants": [
+{
+"code": "SVE-02-S"
+},
+{
+"code": "SVE-02-M"
+},
+{
+"code": "SVE-02-L"
+},
+{
+"code": "SVE-02-XL"
+},
+{
+"code": "SVE-02-XXL"
+}
+]
+},
+"Miska na klíče": {
+"code": "KER-05",
+"variants": []
+},
+"Miska na müsli": {
+"code": "NAD-08",
+"variants": []
+},
+"Mlýnek na pepř": {
+"code": "KUC-06",
+"variants": []
+},
+"Mosazné těžítko": {
+"code": "PSA-07",
+"variants": []
+},
+"Mosazný přívěsek": {
+"code": "SPE-02",
+"variants": []
+},
+"Mosazný svícen": {
+"code": "SVI-02",
+"variants": []
+},
+"Městský batoh": {
+"code": "TAS-03",
+"variants": [
+{
+"code": "TAS-03-BLACK",
+"color": {
+"cs": "černá",
+"en": "Black",
+"key": "black"
+}
+},
+{
+"code": "TAS-03-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "TAS-03-TANGERINE",
+"color": {
+"cs": "mandarinková",
+"en": "Tangerine",
+"key": "tangerine"
+}
+}
+]
+},
+"Norský svetr": {
+"code": "SVE-06",
+"variants": [
+{
+"code": "SVE-06-S"
+},
+{
+"code": "SVE-06-M"
+},
+{
+"code": "SVE-06-L"
+},
+{
+"code": "SVE-06-XL"
+}
+]
+},
+"Náhrdelník s perlou": {
+"code": "SPE-06",
+"variants": []
+},
+"Nástěnný kalendář 2027": {
+"code": "ZAP-06",
+"variants": []
+},
+"Nůž na chleba": {
+"code": "KUC-05",
+"variants": []
+},
+"Organizér na stůl": {
+"code": "PSA-06",
+"variants": []
+},
+"Osuška": {
+"code": "TEX-07",
+"variants": []
+},
+"Pletená vesta": {
+"code": "SVE-07",
+"variants": [
+{
+"code": "SVE-07-XS"
+},
+{
+"code": "SVE-07-S"
+},
+{
+"code": "SVE-07-M"
+},
+{
+"code": "SVE-07-L"
+},
+{
+"code": "SVE-07-XL"
+}
+]
+},
+"Pletená čelenka": {
+"code": "SAT-06",
+"variants": [
+{
+"code": "SAT-06-CHERRY",
+"color": {
+"cs": "třešňová",
+"en": "Cherry",
+"key": "cherry"
+}
+},
+{
+"code": "SAT-06-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "SAT-06-SILVER",
+"color": {
+"cs": "stříbrná",
+"en": "Silver",
+"key": "silver"
+}
+}
+]
+},
+"Pletený kardigan": {
+"code": "SVE-03",
+"variants": [
+{
+"code": "SVE-03-XS"
+},
+{
+"code": "SVE-03-S"
+},
+{
+"code": "SVE-03-M"
+},
+{
+"code": "SVE-03-L"
+},
+{
+"code": "SVE-03-XL"
+}
+]
+},
+"Plisovaná midi sukně": {
+"code": "KAL-04",
+"variants": [
+{
+"code": "KAL-04-XS"
+},
+{
+"code": "KAL-04-S"
+},
+{
+"code": "KAL-04-M"
+},
+{
+"code": "KAL-04-L"
+}
+]
+},
+"Plnicí pero": {
+"code": "PSA-01",
+"variants": []
+},
+"Plátěný shopper": {
+"code": "TAS-02",
+"variants": [
+{
+"code": "TAS-02-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "TAS-02-CHERRY",
+"color": {
+"cs": "třešňová",
+"en": "Cherry",
+"key": "cherry"
+}
+},
+{
+"code": "TAS-02-ECRU",
+"color": {
+"cs": "režná",
+"en": "Ecru",
+"key": "ecru"
+}
+}
+]
+},
+"Plášť do deště": {
+"code": "BUN-04",
+"variants": [
+{
+"code": "BUN-04-XS"
+},
+{
+"code": "BUN-04-S"
+},
+{
+"code": "BUN-04-M"
+},
+{
+"code": "BUN-04-L"
+},
+{
+"code": "BUN-04-XL"
+}
+]
+},
+"Podnos": {
+"code": "KER-07",
+"variants": []
+},
+"Pokojový difuzér": {
+"code": "SVI-03",
+"variants": []
+},
+"Polokošile piqué": {
+"code": "TRK-06",
+"variants": [
+{
+"code": "TRK-06-S"
+},
+{
+"code": "TRK-06-M"
+},
+{
+"code": "TRK-06-L"
+},
+{
+"code": "TRK-06-XL"
+},
+{
+"code": "TRK-06-XXL"
+}
+]
+},
+"Porcelánový talíř": {
+"code": "NAD-01",
+"variants": []
+},
+"Pouzdro na notebook": {
+"code": "TAS-06",
+"variants": []
+},
+"Prkénko z ořechu": {
+"code": "KUC-01",
+"variants": []
+},
+"Prošívaná vesta": {
+"code": "BUN-03",
+"variants": [
+{
+"code": "BUN-03-S"
+},
+{
+"code": "BUN-03-M"
+},
+{
+"code": "BUN-03-L"
+},
+{
+"code": "BUN-03-XL"
+},
+{
+"code": "BUN-03-XXL"
+}
+]
+},
+"Rolák z jemné vlny": {
+"code": "SVE-04",
+"variants": [
+{
+"code": "SVE-04-XS"
+},
+{
+"code": "SVE-04-S"
+},
+{
+"code": "SVE-04-M"
+},
+{
+"code": "SVE-04-L"
+}
+]
+},
+"Ručně foukaná váza": {
+"code": "KER-06",
+"variants": []
+},
+"Sada sešitů, 3 kusy": {
+"code": "ZAP-05",
+"variants": []
+},
+"Sada šálků, 4 kusy": {
+"code": "NAD-03",
+"variants": []
+},
+"Servírovací mísa": {
+"code": "NAD-04",
+"variants": []
+},
+"Skicák": {
+"code": "ZAP-04",
+"variants": []
+},
+"Sklenice, 6 kusů": {
+"code": "NAD-05",
+"variants": []
+},
+"Skleněná váza": {
+"code": "KER-02",
+"variants": []
+},
+"Stolní lampa": {
+"code": "PSA-05",
+"variants": []
+},
+"Stříbrné náušnice kroužky": {
+"code": "SPE-01",
+"variants": []
+},
+"Stříbrný prsten": {
+"code": "SPE-04",
+"variants": []
+},
+"Svetr z merino vlny": {
+"code": "SVE-01",
+"variants": [
+{
+"code": "SVE-01-XS"
+},
+{
+"code": "SVE-01-S"
+},
+{
+"code": "SVE-01-M"
+},
+{
+"code": "SVE-01-L"
+},
+{
+"code": "SVE-01-XL"
+}
+]
+},
+"Sójová svíčka ve skle": {
+"code": "SVI-01",
+"variants": []
+},
+"Teplákové kalhoty": {
+"code": "KAL-06",
+"variants": [
+{
+"code": "KAL-06-XS"
+},
+{
+"code": "KAL-06-S"
+},
+{
+"code": "KAL-06-M"
+},
+{
+"code": "KAL-06-L"
+},
+{
+"code": "KAL-06-XL"
+},
+{
+"code": "KAL-06-XXL"
+}
+]
+},
+"Tričko s dlouhým rukávem v proužku": {
+"code": "TRK-03",
+"variants": [
+{
+"code": "TRK-03-XS"
+},
+{
+"code": "TRK-03-S"
+},
+{
+"code": "TRK-03-M"
+},
+{
+"code": "TRK-03-L"
+},
+{
+"code": "TRK-03-XL"
+}
+]
+},
+"Tričko z organické bavlny": {
+"code": "TRK-01",
+"variants": [
+{
+"code": "TRK-01-XS"
+},
+{
+"code": "TRK-01-S"
+},
+{
+"code": "TRK-01-M"
+},
+{
+"code": "TRK-01-L"
+},
+{
+"code": "TRK-01-XL"
+}
+]
+},
+"Tužky, 6 kusů": {
+"code": "PSA-02",
+"variants": []
+},
+"Utěrky, 3 kusy": {
+"code": "KUC-04",
+"variants": []
+},
+"Vlněná deka": {
+"code": "TEX-02",
+"variants": [
+{
+"code": "TEX-02-OCHRE",
+"color": {
+"cs": "okrová",
+"en": "Ochre",
+"key": "ochre"
+}
+},
+{
+"code": "TEX-02-SMOKY",
+"color": {
+"cs": "kouřově modrá",
+"en": "Smoky blue",
+"key": "smoky"
+}
+},
+{
+"code": "TEX-02-ECRU",
+"color": {
+"cs": "režná",
+"en": "Ecru",
+"key": "ecru"
+}
+}
+]
+},
+"Vlněná čepice": {
+"code": "SAT-01",
+"variants": [
+{
+"code": "SAT-01-TANGERINE",
+"color": {
+"cs": "mandarinková",
+"en": "Tangerine",
+"key": "tangerine"
+}
+},
+{
+"code": "SAT-01-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "SAT-01-GREY",
+"color": {
+"cs": "šedá",
+"en": "Grey",
+"key": "grey"
+}
+}
+]
+},
+"Vlněný kabát": {
+"code": "BUN-01",
+"variants": [
+{
+"code": "BUN-01-S"
+},
+{
+"code": "BUN-01-M"
+},
+{
+"code": "BUN-01-L"
+},
+{
+"code": "BUN-01-XL"
+}
+]
+},
+"Vonné tyčinky": {
+"code": "SVI-04",
+"variants": []
+},
+"Váza z kameniny": {
+"code": "KER-01",
+"variants": []
+},
+"Zápisník A5 linkovaný": {
+"code": "ZAP-01",
+"variants": []
+},
+"Zápisník s plátěnou vazbou": {
+"code": "ZAP-02",
+"variants": [
+{
+"code": "ZAP-02-SIGNAL",
+"color": {
+"cs": "signální žlutá",
+"en": "Signal yellow",
+"key": "signal"
+}
+},
+{
+"code": "ZAP-02-COBALT",
+"color": {
+"cs": "kobaltová",
+"en": "Cobalt",
+"key": "cobalt"
+}
+},
+{
+"code": "ZAP-02-CORAL",
+"color": {
+"cs": "korálová",
+"en": "Coral",
+"key": "coral"
+}
+}
+]
+},
+"Řetízek ze stříbra": {
+"code": "SPE-05",
+"variants": []
+},
+"Žebrované tílko": {
+"code": "TRK-07",
+"variants": [
+{
+"code": "TRK-07-XS"
+},
+{
+"code": "TRK-07-S"
+},
+{
+"code": "TRK-07-M"
+},
+{
+"code": "TRK-07-L"
+}
+]
+}
+}

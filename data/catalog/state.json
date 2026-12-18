@@ -1,0 +1,947 @@
+{
+ "brands": {
+  "bukova": "1f1f57e0-8adf-66fa-babd-bc2411ea9a03",
+  "havran": "1f1f57e0-82c5-6afa-98bd-bc241161abba",
+  "kamen-a-len": "1f1f57e0-8dec-67f8-915d-bc2411edf014",
+  "linka-a-tus": "1f1f57e0-8cbc-607c-bb75-bc241161abba",
+  "nordal": "1f1f57e0-8534-69a8-995e-bc2411edf014",
+  "oliva-works": "1f1f57e0-898b-6f56-ae7b-bc241161abba",
+  "pomnenka": "1f1f57e0-8682-6684-9d04-bc2411ea9a03",
+  "soukenka": "1f1f57e0-8404-6272-80ca-bc2411edf014",
+  "studio-mlha": "1f1f57e0-8841-6560-8fcc-bc241161abba"
+ },
+ "categories": {
+  "bundy-a-kabaty": "12ab04ed-f57e-11f1-aaf1-bc2411de8318",
+  "bytovy-textil": "130d7ff2-f57e-11f1-aaf1-bc2411de8318",
+  "domov": "121a563b-f57e-11f1-aaf1-bc2411de8318",
+  "doplnky": "120430e1-f57e-11f1-aaf1-bc2411de8318",
+  "kalhoty-a-sukne": "1294049f-f57e-11f1-aaf1-bc2411de8318",
+  "keramika-a-vazy": "1338445a-f57e-11f1-aaf1-bc2411de8318",
+  "kuchynske-pomucky": "136c1073-f57e-11f1-aaf1-bc2411de8318",
+  "nadobi": "134da56d-f57e-11f1-aaf1-bc2411de8318",
+  "odevy": "11ee9af4-f57e-11f1-aaf1-bc2411de8318",
+  "psaci-potreby": "139b6908-f57e-11f1-aaf1-bc2411de8318",
+  "psaci-stul": "12486607-f57e-11f1-aaf1-bc2411de8318",
+  "satky-a-cepice": "12e2d712-f57e-11f1-aaf1-bc2411de8318",
+  "sperky-a-hodinky": "12f86193-f57e-11f1-aaf1-bc2411de8318",
+  "stul-a-kuchyne": "12325495-f57e-11f1-aaf1-bc2411de8318",
+  "svetry-a-mikiny": "127c22af-f57e-11f1-aaf1-bc2411de8318",
+  "svicny-a-vune": "13229057-f57e-11f1-aaf1-bc2411de8318",
+  "tasky-a-batohy": "12cbce29-f57e-11f1-aaf1-bc2411de8318",
+  "trika-a-kosile": "125d4e87-f57e-11f1-aaf1-bc2411de8318",
+  "zapisniky-a-papir": "1385b6ad-f57e-11f1-aaf1-bc2411de8318"
+ },
+ "categoriesEn": {
+  "bundy-a-kabaty": "Jackets and coats",
+  "bytovy-textil": "Home textiles",
+  "domov": "Home",
+  "doplnky": "Accessories",
+  "kalhoty-a-sukne": "Trousers and skirts",
+  "keramika-a-vazy": "Ceramics and vases",
+  "kuchynske-pomucky": "Kitchen tools",
+  "nadobi": "Tableware",
+  "odevy": "Clothing",
+  "psaci-potreby": "Writing and desk",
+  "psaci-stul": "Desk",
+  "satky-a-cepice": "Scarves and hats",
+  "sperky-a-hodinky": "Jewellery and watches",
+  "stul-a-kuchyne": "Table and kitchen",
+  "svetry-a-mikiny": "Knitwear and sweatshirts",
+  "svicny-a-vune": "Candles and scents",
+  "tasky-a-batohy": "Bags and backpacks",
+  "trika-a-kosile": "Tees and shirts",
+  "zapisniky-a-papir": "Notebooks and paper"
+ },
+ "categoryImages": {
+  "bundy-a-kabaty": "header-bundy-a-kabaty.jpg",
+  "bytovy-textil": "header-bytovy-textil.jpg",
+  "domov": "header-domov.jpg",
+  "doplnky": "header-doplnky.jpg",
+  "kalhoty-a-sukne": "header-kalhoty-a-sukne.jpg",
+  "keramika-a-vazy": "header-keramika-a-vazy.jpg",
+  "kuchynske-pomucky": "header-kuchynske-pomucky.jpg",
+  "nadobi": "header-nadobi.jpg",
+  "odevy": "header-odevy.jpg",
+  "psaci-potreby": "header-psaci-potreby.jpg",
+  "psaci-stul": "header-psaci-stul.jpg",
+  "satky-a-cepice": "header-satky-a-cepice.jpg",
+  "sperky-a-hodinky": "header-sperky-a-hodinky.jpg",
+  "stul-a-kuchyne": "header-stul-a-kuchyne.jpg",
+  "svetry-a-mikiny": "header-svetry-a-mikiny.jpg",
+  "svicny-a-vune": "header-svicny-a-vune.jpg",
+  "tasky-a-batohy": "header-tasky-a-batohy.jpg",
+  "trika-a-kosile": "header-trika-a-kosile.jpg",
+  "zapisniky-a-papir": "header-zapisniky-a-papir.jpg"
+ },
+ "jobs": {
+  "BUN-01-1.jpg": "d659ltk",
+  "BUN-01-2.jpg": "d659ltk",
+  "BUN-02-1.jpg": "o2endx4",
+  "BUN-03-1.jpg": "09vd9sh",
+  "BUN-04-1.jpg": "s4xog4x",
+  "BUN-05-1.jpg": "6jd7ihg",
+  "BUN-06-1.jpg": "x6ktklm",
+  "BUN-07-1.jpg": "lhk8gnr",
+  "BUN-07-2.jpg": "lhk8gnr",
+  "KAL-01-1.jpg": "vvhpsfd",
+  "KAL-01-2.jpg": "vvhpsfd",
+  "KAL-02-1.jpg": "rzwus4u",
+  "KAL-02-2.jpg": "rzwus4u",
+  "KAL-03-1.jpg": "eh9uvoo",
+  "KAL-04-1.jpg": "fw9rqm6",
+  "KAL-04-2.jpg": "fw9rqm6",
+  "KAL-05-1.jpg": "ssgw8al",
+  "KAL-06-1.jpg": "6390u79",
+  "KAL-07-1.jpg": "w97gicr",
+  "KAL-07-2.jpg": "w97gicr",
+  "KER-01-1.jpg": "6i9u8cw",
+  "KER-02-1.jpg": "v16lqjk",
+  "KER-02-2.jpg": "v16lqjk",
+  "KER-03-1.jpg": "kxbmmlv",
+  "KER-04-1.jpg": "miix4yz",
+  "KER-04-2.jpg": "miix4yz",
+  "KER-05-1.jpg": "kxk341s",
+  "KER-05-2.jpg": "kxk341s",
+  "KER-06-1.jpg": "u319c53",
+  "KER-06-2.jpg": "u319c53",
+  "KER-07-1.jpg": "p9nx1pn",
+  "KUC-01-1.jpg": "3gn7xdw",
+  "KUC-01-2.jpg": "3gn7xdw",
+  "KUC-02-1.jpg": "8y8n3ee",
+  "KUC-02-2.jpg": "8y8n3ee",
+  "KUC-03-1.jpg": "qc8lrdr",
+  "KUC-03-2.jpg": "qc8lrdr",
+  "KUC-04-1.jpg": "7dbrivt",
+  "KUC-04-2.jpg": "7dbrivt",
+  "KUC-05-1.jpg": "zx9o9aj",
+  "KUC-06-1.jpg": "jmi18g2",
+  "KUC-06-2.jpg": "jmi18g2",
+  "KUC-07-1.jpg": "pjr5iuw",
+  "KUC-07-2.jpg": "pjr5iuw",
+  "KUC-08-1.jpg": "t5zh3gj",
+  "KUC-08-2.jpg": "t5zh3gj",
+  "NAD-01-1.jpg": "dcre5d7",
+  "NAD-01-2.jpg": "dcre5d7",
+  "NAD-02-1.jpg": "5dhtfko",
+  "NAD-02-2.jpg": "5dhtfko",
+  "NAD-02-3.jpg": "5dhtfko",
+  "NAD-02-4.jpg": "5dhtfko",
+  "NAD-03-1.jpg": "kezneq0",
+  "NAD-03-2.jpg": "kezneq0",
+  "NAD-04-1.jpg": "3fwvt7i",
+  "NAD-05-1.jpg": "9bjmcas",
+  "NAD-06-1.jpg": "v48zyzl",
+  "NAD-07-1.jpg": "m5qev6y",
+  "NAD-07-2.jpg": "m5qev6y",
+  "NAD-08-1.jpg": "o0d5pkv",
+  "NAD-08-2.jpg": "o0d5pkv",
+  "PSA-01-1.jpg": "um6tq0p",
+  "PSA-01-2.jpg": "um6tq0p",
+  "PSA-02-1.jpg": "hq9cp20",
+  "PSA-02-2.jpg": "hq9cp20",
+  "PSA-03-1.jpg": "3ab0zk0",
+  "PSA-03-2.jpg": "3ab0zk0",
+  "PSA-04-1.jpg": "v1fyfon",
+  "PSA-04-2.jpg": "v1fyfon",
+  "PSA-05-1.jpg": "il7n1cv",
+  "PSA-06-1.jpg": "ummwqp2",
+  "PSA-06-2.jpg": "ummwqp2",
+  "PSA-07-1.jpg": "37k1c83",
+  "SAT-01-1.jpg": "grp1nch",
+  "SAT-01-2.jpg": "grp1nch",
+  "SAT-01-3.jpg": "grp1nch",
+  "SAT-01-4.jpg": "grp1nch",
+  "SAT-02-1.jpg": "fg870pu",
+  "SAT-03-1.jpg": "pdn63rx",
+  "SAT-04-1.jpg": "7fauksi",
+  "SAT-04-2.jpg": "7fauksi",
+  "SAT-04-3.jpg": "7fauksi",
+  "SAT-04-4.jpg": "7fauksi",
+  "SAT-05-1.jpg": "5y71hzk",
+  "SAT-05-2.jpg": "5y71hzk",
+  "SAT-06-1.jpg": "fjv0evq",
+  "SPE-01-1.jpg": "nuhop9e",
+  "SPE-01-2.jpg": "nuhop9e",
+  "SPE-02-1.jpg": "iuuv6va",
+  "SPE-02-2.jpg": "iuuv6va",
+  "SPE-03-1.jpg": "msxcsny",
+  "SPE-04-1.jpg": "bpeaioy",
+  "SPE-05-1.jpg": "ptjlvj5",
+  "SPE-06-1.jpg": "g8zsnux",
+  "SPE-06-2.jpg": "g8zsnux",
+  "SPE-07-1.jpg": "03gr60g",
+  "SPE-07-2.jpg": "03gr60g",
+  "SVE-01-1.jpg": "wfpj88a",
+  "SVE-02-1.jpg": "2tpks3v",
+  "SVE-02-2.jpg": "2tpks3v",
+  "SVE-03-1.jpg": "tpaypav",
+  "SVE-03-2.jpg": "tpaypav",
+  "SVE-04-1.jpg": "80x0v77",
+  "SVE-04-2.jpg": "80x0v77",
+  "SVE-05-1.jpg": "xqnaskb",
+  "SVE-05-2.jpg": "xqnaskb",
+  "SVE-06-1.jpg": "0j0rdvk",
+  "SVE-06-2.jpg": "0j0rdvk",
+  "SVE-07-1.jpg": "rmdfvnd",
+  "SVE-07-2.jpg": "rmdfvnd",
+  "SVI-01-1.jpg": "5la2f8x",
+  "SVI-01-2.jpg": "5la2f8x",
+  "SVI-02-1.jpg": "ekzkb2y",
+  "SVI-03-1.jpg": "9cjaeq0",
+  "SVI-04-1.jpg": "bfkl9fp",
+  "SVI-04-2.jpg": "bfkl9fp",
+  "SVI-05-1.jpg": "jhzkekv",
+  "SVI-05-2.jpg": "jhzkekv",
+  "SVI-06-1.jpg": "3wusllp",
+  "SVI-06-2.jpg": "3wusllp",
+  "SVI-07-1.jpg": "xxdrwdo",
+  "SVI-07-2.jpg": "xxdrwdo",
+  "TAS-01-1.jpg": "jmi244o",
+  "TAS-01-2.jpg": "jmi244o",
+  "TAS-02-1.jpg": "qvobi99",
+  "TAS-02-2.jpg": "qvobi99",
+  "TAS-02-3.jpg": "qvobi99",
+  "TAS-02-4.jpg": "qvobi99",
+  "TAS-03-1.jpg": "1l9s4i6",
+  "TAS-03-2.jpg": "1l9s4i6",
+  "TAS-03-3.jpg": "1l9s4i6",
+  "TAS-03-4.jpg": "1l9s4i6",
+  "TAS-04-1.jpg": "wjt1kgx",
+  "TAS-04-2.jpg": "wjt1kgx",
+  "TAS-05-1.jpg": "taxqkga",
+  "TAS-06-1.jpg": "ltp4ohq",
+  "TAS-07-1.jpg": "zdloosh",
+  "TEX-01-1.jpg": "30iysmt",
+  "TEX-01-2.jpg": "30iysmt",
+  "TEX-01-3.jpg": "30iysmt",
+  "TEX-01-4.jpg": "30iysmt",
+  "TEX-02-1.jpg": "uysxb8u",
+  "TEX-02-2.jpg": "uysxb8u",
+  "TEX-02-3.jpg": "uysxb8u",
+  "TEX-02-4.jpg": "uysxb8u",
+  "TEX-03-1.jpg": "wmnm7b2",
+  "TEX-04-1.jpg": "nfs8owp",
+  "TEX-04-2.jpg": "nfs8owp",
+  "TEX-05-1.jpg": "236vywe",
+  "TEX-05-2.jpg": "236vywe",
+  "TEX-06-1.jpg": "45fz36c",
+  "TEX-06-2.jpg": "45fz36c",
+  "TEX-07-1.jpg": "72kalqo",
+  "TEX-07-2.jpg": "72kalqo",
+  "TEX-08-1.jpg": "pg0vkwa",
+  "TEX-08-2.jpg": "pg0vkwa",
+  "TRK-01-1.jpg": "uln4uxy",
+  "TRK-01-2.jpg": "uln4uxy",
+  "TRK-02-1.jpg": "lhl13xo",
+  "TRK-02-2.jpg": "lhl13xo",
+  "TRK-03-1.jpg": "r9bktxz",
+  "TRK-03-2.jpg": "r9bktxz",
+  "TRK-04-1.jpg": "ouqrfiy",
+  "TRK-05-1.jpg": "0k25tw2",
+  "TRK-05-2.jpg": "0k25tw2",
+  "TRK-06-1.jpg": "zp67tne",
+  "TRK-06-2.jpg": "zp67tne",
+  "TRK-07-1.jpg": "a8gw5n0",
+  "TRK-07-2.jpg": "a8gw5n0",
+  "ZAP-01-1.jpg": "5o7duvf",
+  "ZAP-01-2.jpg": "5o7duvf",
+  "ZAP-02-1.jpg": "2wccnrp",
+  "ZAP-02-2.jpg": "2wccnrp",
+  "ZAP-02-3.jpg": "2wccnrp",
+  "ZAP-02-4.jpg": "2wccnrp",
+  "ZAP-03-1.jpg": "5crpkng",
+  "ZAP-03-2.jpg": "5crpkng",
+  "ZAP-04-1.jpg": "96f44cv",
+  "ZAP-04-2.jpg": "96f44cv",
+  "ZAP-05-1.jpg": "6c2w5mf",
+  "ZAP-05-2.jpg": "6c2w5mf",
+  "ZAP-06-1.jpg": "stsokc7",
+  "ZAP-06-2.jpg": "stsokc7",
+  "ZAP-07-1.jpg": "q0zj4b7",
+  "ZAP-07-2.jpg": "q0zj4b7"
+ },
+ "products": {
+  "BUN-01": {
+   "guid": "358b69fb-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "BUN-02": {
+   "guid": "35d8df5e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "BUN-02-1.jpg",
+    "BUN-02-2.jpg",
+    "BUN-02-3.jpg",
+    "BUN-02-4.jpg",
+    "BUN-02-5.jpg"
+   ]
+  },
+  "BUN-03": {
+   "guid": "3629923c-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "BUN-04": {
+   "guid": "36786ab6-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "BUN-04-1.jpg",
+    "BUN-04-2.jpg",
+    "BUN-04-3.jpg",
+    "BUN-04-4.jpg",
+    "BUN-04-5.jpg"
+   ]
+  },
+  "BUN-05": {
+   "guid": "36c7af5a-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "BUN-05-1.jpg",
+    "BUN-05-2.jpg",
+    "BUN-05-3.jpg",
+    "BUN-05-4.jpg",
+    "BUN-05-5.jpg"
+   ]
+  },
+  "BUN-06": {
+   "guid": "37164c2e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "BUN-06-1.jpg",
+    "BUN-06-2.jpg",
+    "BUN-06-3.jpg",
+    "BUN-06-4.jpg",
+    "BUN-06-5.jpg"
+   ]
+  },
+  "BUN-07": {
+   "guid": "37625d98-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KAL-01": {
+   "guid": "335dc15b-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-01-1.jpg",
+    "KAL-01-2.jpg",
+    "KAL-01-3.jpg",
+    "KAL-01-4.jpg",
+    "KAL-01-5.jpg"
+   ]
+  },
+  "KAL-02": {
+   "guid": "33acf0f6-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KAL-03": {
+   "guid": "33fc9a1c-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-03-1.jpg",
+    "KAL-03-2.jpg",
+    "KAL-03-3.jpg",
+    "KAL-03-4.jpg",
+    "KAL-03-5.jpg"
+   ]
+  },
+  "KAL-04": {
+   "guid": "344bae83-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-04-1.jpg",
+    "KAL-04-2.jpg",
+    "KAL-04-3.jpg",
+    "KAL-04-4.jpg",
+    "KAL-04-5.jpg"
+   ]
+  },
+  "KAL-05": {
+   "guid": "349cb91c-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-05-1.jpg",
+    "KAL-05-2.jpg",
+    "KAL-05-3.jpg",
+    "KAL-05-4.jpg",
+    "KAL-05-5.jpg"
+   ]
+  },
+  "KAL-06": {
+   "guid": "34e9ddcf-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-06-1.jpg",
+    "KAL-06-2.jpg",
+    "KAL-06-3.jpg",
+    "KAL-06-4.jpg",
+    "KAL-06-5.jpg"
+   ]
+  },
+  "KAL-07": {
+   "guid": "353a320c-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KAL-07-1.jpg",
+    "KAL-07-2.jpg",
+    "KAL-07-3.jpg",
+    "KAL-07-4.jpg",
+    "KAL-07-5.jpg"
+   ]
+  },
+  "KER-01": {
+   "guid": "41bc2aec-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KER-02": {
+   "guid": "420b6850-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KER-03": {
+   "guid": "42581366-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KER-04": {
+   "guid": "42a432e3-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KER-05": {
+   "guid": "42f11bf0-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KER-05-1.jpg",
+    "KER-05-2.jpg",
+    "KER-05-3.jpg",
+    "KER-05-4.jpg",
+    "KER-05-5.jpg"
+   ]
+  },
+  "KER-06": {
+   "guid": "433c9581-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KER-06-1.jpg",
+    "KER-06-2.jpg",
+    "KER-06-3.jpg",
+    "KER-06-4.jpg",
+    "KER-06-5.jpg"
+   ]
+  },
+  "KER-07": {
+   "guid": "437d09d9-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KUC-01": {
+   "guid": "46088f59-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KUC-02": {
+   "guid": "464609c1-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KUC-02-1.jpg",
+    "KUC-02-2.jpg",
+    "KUC-02-3.jpg",
+    "KUC-02-4.jpg",
+    "KUC-02-5.jpg"
+   ]
+  },
+  "KUC-03": {
+   "guid": "4689aa22-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KUC-03-1.jpg",
+    "KUC-03-2.jpg",
+    "KUC-03-3.jpg",
+    "KUC-03-4.jpg",
+    "KUC-03-5.jpg"
+   ]
+  },
+  "KUC-04": {
+   "guid": "46d1feaf-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KUC-04-1.jpg",
+    "KUC-04-2.jpg",
+    "KUC-04-3.jpg",
+    "KUC-04-4.jpg",
+    "KUC-04-5.jpg"
+   ]
+  },
+  "KUC-05": {
+   "guid": "471c002e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KUC-05-1.jpg",
+    "KUC-05-2.jpg",
+    "KUC-05-3.jpg",
+    "KUC-05-4.jpg",
+    "KUC-05-5.jpg"
+   ]
+  },
+  "KUC-06": {
+   "guid": "4766504a-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KUC-07": {
+   "guid": "47af3a58-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "KUC-08": {
+   "guid": "47fbc78e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "KUC-08-1.jpg",
+    "KUC-08-2.jpg",
+    "KUC-08-3.jpg",
+    "KUC-08-4.jpg",
+    "KUC-08-5.jpg"
+   ]
+  },
+  "NAD-01": {
+   "guid": "43c14132-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "NAD-01-1.jpg",
+    "NAD-01-2.jpg",
+    "NAD-01-3.jpg",
+    "NAD-01-4.jpg",
+    "NAD-01-5.jpg"
+   ]
+  },
+  "NAD-02": {
+   "guid": "440a15fb-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "NAD-02-1.jpg",
+    "NAD-02-2.jpg",
+    "NAD-02-3.jpg",
+    "NAD-02-4.jpg",
+    "NAD-02-5.jpg",
+    "NAD-02-c-tomato.jpg",
+    "NAD-02-c-pistachio.jpg"
+   ]
+  },
+  "NAD-03": {
+   "guid": "4456d0a3-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "NAD-03-1.jpg",
+    "NAD-03-2.jpg",
+    "NAD-03-3.jpg",
+    "NAD-03-4.jpg",
+    "NAD-03-5.jpg"
+   ]
+  },
+  "NAD-04": {
+   "guid": "44a3ba8e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "NAD-04-1.jpg",
+    "NAD-04-2.jpg",
+    "NAD-04-3.jpg",
+    "NAD-04-4.jpg",
+    "NAD-04-5.jpg"
+   ]
+  },
+  "NAD-05": {
+   "guid": "44ea5f98-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "NAD-06": {
+   "guid": "4535ff55-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "NAD-07": {
+   "guid": "457a1df2-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "NAD-08": {
+   "guid": "45bf1684-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "NAD-08-1.jpg",
+    "NAD-08-2.jpg",
+    "NAD-08-3.jpg",
+    "NAD-08-4.jpg",
+    "NAD-08-5.jpg"
+   ]
+  },
+  "PSA-01": {
+   "guid": "4a3c28b2-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-02": {
+   "guid": "4a86d201-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-03": {
+   "guid": "4acd5bf9-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-04": {
+   "guid": "4b192a88-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-05": {
+   "guid": "4b686e7f-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-06": {
+   "guid": "4bb08d05-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "PSA-07": {
+   "guid": "4bfa0db4-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SAT-01": {
+   "guid": "399956ad-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SAT-01-1.jpg",
+    "SAT-01-2.jpg",
+    "SAT-01-3.jpg",
+    "SAT-01-4.jpg",
+    "SAT-01-5.jpg",
+    "SAT-01-c-cobalt.jpg",
+    "SAT-01-c-grey.jpg"
+   ]
+  },
+  "SAT-02": {
+   "guid": "39ea9c04-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SAT-02-1.jpg",
+    "SAT-02-2.jpg",
+    "SAT-02-3.jpg",
+    "SAT-02-4.jpg",
+    "SAT-02-5.jpg"
+   ]
+  },
+  "SAT-03": {
+   "guid": "3a39a905-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SAT-04": {
+   "guid": "3a872ee3-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SAT-04-1.jpg",
+    "SAT-04-2.jpg",
+    "SAT-04-3.jpg",
+    "SAT-04-4.jpg",
+    "SAT-04-5.jpg",
+    "SAT-04-c-black.jpg",
+    "SAT-04-c-tangerine.jpg"
+   ]
+  },
+  "SAT-05": {
+   "guid": "3ad5e773-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SAT-05-1.jpg",
+    "SAT-05-2.jpg",
+    "SAT-05-3.jpg",
+    "SAT-05-4.jpg",
+    "SAT-05-5.jpg"
+   ]
+  },
+  "SAT-06": {
+   "guid": "3b2058d9-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SPE-01": {
+   "guid": "3b6e81b6-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SPE-01-1.jpg",
+    "SPE-01-2.jpg",
+    "SPE-01-3.jpg",
+    "SPE-01-4.jpg",
+    "SPE-01-5.jpg"
+   ]
+  },
+  "SPE-02": {
+   "guid": "3bbdcace-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SPE-02-1.jpg",
+    "SPE-02-2.jpg",
+    "SPE-02-3.jpg",
+    "SPE-02-4.jpg",
+    "SPE-02-5.jpg"
+   ]
+  },
+  "SPE-03": {
+   "guid": "3c0a42aa-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SPE-03-1.jpg",
+    "SPE-03-2.jpg",
+    "SPE-03-3.jpg",
+    "SPE-03-4.jpg",
+    "SPE-03-5.jpg"
+   ]
+  },
+  "SPE-04": {
+   "guid": "3c495fa6-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SPE-05": {
+   "guid": "3c8d2372-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SPE-06": {
+   "guid": "3cd8a9b5-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SPE-06-1.jpg",
+    "SPE-06-2.jpg",
+    "SPE-06-3.jpg",
+    "SPE-06-4.jpg",
+    "SPE-06-5.jpg"
+   ]
+  },
+  "SPE-07": {
+   "guid": "3d2401ea-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SPE-07-1.jpg",
+    "SPE-07-2.jpg",
+    "SPE-07-3.jpg",
+    "SPE-07-4.jpg",
+    "SPE-07-5.jpg"
+   ]
+  },
+  "SVE-01": {
+   "guid": "314582fb-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-01-1.jpg",
+    "SVE-01-2.jpg",
+    "SVE-01-3.jpg",
+    "SVE-01-4.jpg",
+    "SVE-01-5.jpg"
+   ]
+  },
+  "SVE-02": {
+   "guid": "3193c97c-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-02-1.jpg",
+    "SVE-02-2.jpg",
+    "SVE-02-3.jpg",
+    "SVE-02-4.jpg",
+    "SVE-02-5.jpg"
+   ]
+  },
+  "SVE-03": {
+   "guid": "31dd60f3-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SVE-04": {
+   "guid": "322a7f2a-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-04-1.jpg",
+    "SVE-04-2.jpg",
+    "SVE-04-3.jpg",
+    "SVE-04-4.jpg",
+    "SVE-04-5.jpg"
+   ]
+  },
+  "SVE-05": {
+   "guid": "327789ae-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-05-1.jpg",
+    "SVE-05-2.jpg",
+    "SVE-05-3.jpg",
+    "SVE-05-4.jpg",
+    "SVE-05-5.jpg"
+   ]
+  },
+  "SVE-06": {
+   "guid": "32be1181-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-06-1.jpg",
+    "SVE-06-2.jpg",
+    "SVE-06-3.jpg",
+    "SVE-06-4.jpg",
+    "SVE-06-5.jpg"
+   ]
+  },
+  "SVE-07": {
+   "guid": "330d1f91-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVE-07-1.jpg",
+    "SVE-07-2.jpg",
+    "SVE-07-3.jpg",
+    "SVE-07-4.jpg",
+    "SVE-07-5.jpg"
+   ]
+  },
+  "SVI-01": {
+   "guid": "3fc97e4e-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SVI-02": {
+   "guid": "4008474b-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVI-02-1.jpg",
+    "SVI-02-2.jpg",
+    "SVI-02-3.jpg",
+    "SVI-02-4.jpg",
+    "SVI-02-5.jpg"
+   ]
+  },
+  "SVI-03": {
+   "guid": "404bc31a-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SVI-04": {
+   "guid": "40993cda-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVI-04-1.jpg",
+    "SVI-04-2.jpg",
+    "SVI-04-3.jpg",
+    "SVI-04-4.jpg",
+    "SVI-04-5.jpg"
+   ]
+  },
+  "SVI-05": {
+   "guid": "40e4b90e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "SVI-05-1.jpg",
+    "SVI-05-2.jpg",
+    "SVI-05-3.jpg",
+    "SVI-05-4.jpg",
+    "SVI-05-5.jpg"
+   ]
+  },
+  "SVI-06": {
+   "guid": "412c3b44-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "SVI-07": {
+   "guid": "4178ca10-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TAS-01": {
+   "guid": "37b14bbe-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TAS-01-1.jpg",
+    "TAS-01-2.jpg",
+    "TAS-01-3.jpg",
+    "TAS-01-4.jpg",
+    "TAS-01-5.jpg"
+   ]
+  },
+  "TAS-02": {
+   "guid": "1eeb86ad-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TAS-02-1.jpg",
+    "TAS-02-2.jpg",
+    "TAS-02-3.jpg",
+    "TAS-02-4.jpg",
+    "TAS-02-5.jpg",
+    "TAS-02-c-cherry.jpg",
+    "TAS-02-c-ecru.jpg"
+   ]
+  },
+  "TAS-03": {
+   "guid": "381c9e3b-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TAS-04": {
+   "guid": "386b86bf-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TAS-05": {
+   "guid": "38b81c93-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TAS-06": {
+   "guid": "38fc08b4-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TAS-07": {
+   "guid": "394ae416-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TAS-07-1.jpg",
+    "TAS-07-2.jpg",
+    "TAS-07-3.jpg",
+    "TAS-07-4.jpg",
+    "TAS-07-5.jpg"
+   ]
+  },
+  "TEX-01": {
+   "guid": "3d6e2030-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TEX-02": {
+   "guid": "3dba51ce-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TEX-03": {
+   "guid": "3e0bc770-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TEX-03-1.jpg",
+    "TEX-03-2.jpg",
+    "TEX-03-3.jpg",
+    "TEX-03-4.jpg",
+    "TEX-03-5.jpg"
+   ]
+  },
+  "TEX-04": {
+   "guid": "3e571330-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TEX-05": {
+   "guid": "3e9d6ad6-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TEX-06": {
+   "guid": "3ee96036-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TEX-06-1.jpg",
+    "TEX-06-2.jpg",
+    "TEX-06-3.jpg",
+    "TEX-06-4.jpg",
+    "TEX-06-5.jpg"
+   ]
+  },
+  "TEX-07": {
+   "guid": "3f36d69e-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TEX-07-1.jpg",
+    "TEX-07-2.jpg",
+    "TEX-07-3.jpg",
+    "TEX-07-4.jpg",
+    "TEX-07-5.jpg"
+   ]
+  },
+  "TEX-08": {
+   "guid": "3f7fa9be-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TRK-01": {
+   "guid": "2a28885f-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TRK-02": {
+   "guid": "1ab94aab-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "TRK-03": {
+   "guid": "2fb95ae5-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TRK-03-1.jpg",
+    "TRK-03-2.jpg",
+    "TRK-03-3.jpg",
+    "TRK-03-4.jpg",
+    "TRK-03-5.jpg"
+   ]
+  },
+  "TRK-04": {
+   "guid": "300d666a-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TRK-04-1.jpg",
+    "TRK-04-2.jpg",
+    "TRK-04-3.jpg",
+    "TRK-04-4.jpg",
+    "TRK-04-5.jpg"
+   ]
+  },
+  "TRK-05": {
+   "guid": "305cea9f-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TRK-05-1.jpg",
+    "TRK-05-2.jpg",
+    "TRK-05-3.jpg",
+    "TRK-05-4.jpg",
+    "TRK-05-5.jpg"
+   ]
+  },
+  "TRK-06": {
+   "guid": "30ac35db-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "TRK-06-1.jpg",
+    "TRK-06-2.jpg",
+    "TRK-06-3.jpg",
+    "TRK-06-4.jpg",
+    "TRK-06-5.jpg"
+   ]
+  },
+  "TRK-07": {
+   "guid": "30f7af5c-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "ZAP-01": {
+   "guid": "48469468-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "ZAP-02": {
+   "guid": "4890ca7c-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "ZAP-02-1.jpg",
+    "ZAP-02-2.jpg",
+    "ZAP-02-3.jpg",
+    "ZAP-02-4.jpg",
+    "ZAP-02-5.jpg",
+    "ZAP-02-c-cobalt.jpg",
+    "ZAP-02-c-coral.jpg"
+   ]
+  },
+  "ZAP-03": {
+   "guid": "48dda486-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "ZAP-03-1.jpg",
+    "ZAP-03-2.jpg",
+    "ZAP-03-3.jpg",
+    "ZAP-03-4.jpg",
+    "ZAP-03-5.jpg"
+   ]
+  },
+  "ZAP-04": {
+   "guid": "491da7c8-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "ZAP-05": {
+   "guid": "49600f49-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "ZAP-06": {
+   "guid": "49a7db30-f57e-11f1-aaf1-bc2411de8318"
+  },
+  "ZAP-07": {
+   "guid": "49f5a602-f57e-11f1-aaf1-bc2411de8318",
+   "images": [
+    "ZAP-07-1.jpg",
+    "ZAP-07-2.jpg",
+    "ZAP-07-3.jpg",
+    "ZAP-07-4.jpg",
+    "ZAP-07-5.jpg"
+   ]
+  }
+ },
+ "variantImages": {}
+}

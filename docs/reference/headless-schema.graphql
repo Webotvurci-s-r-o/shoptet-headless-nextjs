@@ -1,0 +1,1812 @@
+"""
+# Shoptet Headless API
+
+The Headless API is a GraphQL API for building your own storefront on top of a Shoptet shop. It serves the catalogue, search, content pages, the shop's settings and the cart.
+
+> **Beta.** The API is still being built. The schema can change, so do not treat it as stable yet.
+
+## Endpoint
+
+```
+POST https://<shop-domain>/api/storefront
+```
+
+Each shop serves the API on its own domain. Send a JSON body with `query` and, optionally, `variables` and `operationName`.
+
+- A request body can be at most 64 KiB.
+- A query can have at most 1,000 tokens.
+- An operation is cancelled after 8 seconds.
+- Call the API from your server. The merchant token must never reach a browser.
+
+## Quick start
+
+1. Create a merchant token in the shop administration. See [Getting a token](#section/getting-a-token).
+
+2. Exchange it for a short-lived access token, the `access_token` of the response. See [Authentication](#section/authentication).
+
+   ```bash
+   curl -X POST https://<shop-domain>/action/HeadlessApi/token/ \
+     -H "Authorization: Bearer <merchant-token>"
+   ```
+
+3. Send a query with the access token.
+
+   ```bash
+   curl -X POST https://<shop-domain>/api/storefront \
+     -H "Authorization: Bearer <access-token>" \
+     -H "Content-Type: application/json" \
+     -d '{"query": "{ shop { title url defaultCurrency { code } } }"}'
+   ```
+
+   ```json
+   {
+     "data": {
+       "shop": {
+         "title": "My shop",
+         "url": "https://<shop-domain>/",
+         "defaultCurrency": { "code": "CZK" }
+       }
+     }
+   }
+   ```
+
+## Where to go next
+
+- [Building a storefront](#section/building-a-storefront) walks from the menu to a category, a product and a cart.
+- [Errors](#section/errors) lists the HTTP statuses and error codes and tells you which ones to retry.
+- Each query has a [cost](#section/query-cost), and the cost counts against your [rate limit](#section/rate-limits).
+- Every query, mutation and type is listed in the schema reference.
+
+## What is not ready yet
+
+These parts of the schema answer with placeholder data for now. Do not build on them yet:
+
+- **Search:** `searchProducts`, `searchCategories` and `searchBrands`.
+- **Brands:** `brand`, `brands`, `brandsByCategory` and `filteredBrandProducts`.
+- **On a product:** `gifts`, `discussionPosts`, `filteringParameters` and `xyDiscount`, and `quantityDiscounts` on a variant.
+- **In the cart:** `gifts`.
+
+Placeholder data is easy to recognise: names such as `Product searched-shoes-0`, and index names that no other query knows.
+
+## Exploring the schema
+
+Introspection is enabled, so a GraphQL client or a code generator can read the schema from the endpoint with an access token.
+
+## Optional request headers
+
+| Header         | Purpose                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-Language`   | Language of the response, one of the `code` values in `shop.languages`. Defaults to the shop's language.                                                                                |
+| `X-Currency`   | Currency of the prices, one of the `code` values in `shop.currencies`. Defaults to the shop's currency.                                                                                 |
+| `X-Request-Id` | Your own ID for the request, 1 to 128 characters from `A-Z a-z 0-9 . _ -`. The API generates one when you send none, or when yours does not have this form. It comes back in the `X-Request-Id` header of every response. Quote it when you report a problem. |
+
+Send `X-Language` and `X-Currency` as the shop returns them, for example `cs` and `EUR`. A value the shop does not know is refused with HTTP `400` and the code `BAD_REQUEST`, and the query does not run:
+
+```json
+{
+  "errors": [
+    {
+      "message": "Invalid currency \"XXX\"",
+      "extensions": { "code": "BAD_REQUEST", "requestId": "0198c1a2-7b1e-7c3a-9a55-2f1d0c9e4b77" }
+    }
+  ],
+  "data": null
+}
+```
+
+# Getting a token
+
+A **merchant token** identifies your integration to one shop. You create it once in the shop administration and keep it on your server. It is not sent to the API itself: you [exchange it for an access token](#section/authentication) first.
+
+## Create a merchant token
+
+The Headless API must be active for the shop.
+
+1. In the shop administration, open **Connections → Headless** (**Propojení → Headless** in the Czech administration).
+2. Add a new token and fill in:
+   - **Name** (required): how you will recognise the token later, up to 255 characters. Two active tokens of one shop cannot share a name.
+   - **Technical contact e-mail** (optional): the address of whoever maintains the integration.
+3. Copy the token. It is shown only once and cannot be displayed again.
+
+## What the token looks like
+
+```
+shph_3f9a…  (the prefix shph_ followed by 64 hexadecimal characters)
+```
+
+- It does not expire.
+- It gives access to the shop it was created in and to no other.
+- Store it like a password: on your server, never in a browser, a mobile app or a public repository.
+
+## Revoke a token
+
+Delete the token on the same page. From that moment it can no longer be exchanged. Access tokens issued from it earlier keep working until they expire, which is at most 15 minutes.
+
+If a token leaks, revoke it and create a new one.
+
+# Authentication
+
+The API accepts short-lived **access tokens**. You get one by exchanging your [merchant token](#section/getting-a-token), and you repeat the exchange whenever the access token expires.
+
+## Exchange the merchant token
+
+```bash
+curl -X POST https://<shop-domain>/action/HeadlessApi/token/ \
+  -H "Authorization: Bearer <merchant-token>"
+```
+
+The request has no body. Keep the trailing slash in the path.
+
+A successful response is `200` with `Cache-Control: no-store`:
+
+```json
+{
+  "access_token": "<access-token>",
+  "token_type": "Bearer",
+  "expires_in": 900
+}
+```
+
+`expires_in` is the lifetime of the access token in seconds.
+
+### Exchange errors
+
+Errors of the exchange are plain JSON, not GraphQL:
+
+```json
+{ "error": "The merchant token is invalid, revoked or expired" }
+```
+
+| Status | When                                                                                                    |
+| ------ | ------------------------------------------------------------------------------------------------------- |
+| `401`  | The `Authorization: Bearer` header is missing, or the merchant token is invalid or revoked.             |
+| `403`  | The request carries an `Origin` header, so it came from a browser. Exchange the token from your server. |
+| `403`  | The Headless API is not active for the shop.                                                            |
+| `503`  | Access tokens cannot be issued right now. Retry later.                                                  |
+
+## Call the API
+
+Send the access token with every request:
+
+```bash
+curl -X POST https://<shop-domain>/api/storefront \
+  -H "Authorization: Bearer <access-token>" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ shop { title } }"}'
+```
+
+The API answers `401` with the code `UNAUTHENTICATED` when:
+
+- the request has no `Authorization: Bearer` header,
+- the access token is invalid or expired,
+- the access token was issued for a different shop than the one you are calling,
+- you send the merchant token instead of an access token.
+
+```json
+{
+  "errors": [
+    {
+      "message": "The access token is invalid or expired; get a new one from /action/HeadlessApi/token/",
+      "extensions": { "code": "UNAUTHENTICATED", "requestId": "0198c1a2-7b1e-7c3a-9a55-2f1d0c9e4b77" }
+    }
+  ]
+}
+```
+
+The `message` says which case it is. The query does not run and nothing is charged to your [budget](#section/rate-limits).
+
+A `401`, here and from the exchange, carries a `WWW-Authenticate` header.
+
+## Keep the access token fresh
+
+- Reuse one access token for all requests until it is close to expiring. Do not exchange the merchant token for every request.
+- Exchange again shortly before `expires_in` runs out.
+- On a `401` with `UNAUTHENTICATED`, exchange once and retry the request.
+
+# Building a storefront
+
+This guide walks through the queries a storefront needs, in the order a customer meets them: the menu, a category, a product and the cart. Every example assumes the `Authorization: Bearer <access-token>` header from [Authentication](#section/authentication).
+
+## How things are addressed
+
+- **`indexName`** is the URL name of a category, a product, a brand or a page, the part of its address in the shop: `obleceni` for `https://<shop-domain>/obleceni/`. Most queries take it as their input. You get it from the API itself, starting with the menu.
+- **`id`** identifies a variant or a cart item in the cart mutations.
+- **Relative URLs.** `menu.url`, `page.url`, `section.url`, `sectionArticle.url` and `cart.checkoutUrl` are paths such as `/obleceni/`. Put the shop's address from `shop.url` in front of them. `category.url`, `product.url` and image URLs (`image.src`) are absolute.
+
+## 1. The menu
+
+There is no query listing every category. The menu is the entry point:
+
+```graphql
+{
+  menu {
+    title
+    type
+    indexName
+    url
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "menu": [
+      { "title": "Oblečení", "type": "CATEGORY", "indexName": "obleceni", "url": "/obleceni/" },
+      { "title": "Do domácnosti", "type": "CATEGORY", "indexName": "do-domacnosti", "url": "/do-domacnosti/" }
+    ]
+  }
+}
+```
+
+- `type` tells you what the item points at, and so which query takes its `indexName`:
+
+  | `type`            | Query                                           |
+  | ----------------- | ----------------------------------------------- |
+  | `CATEGORY`        | `category` and `filteredCategoryProducts`       |
+  | `ARTICLE`         | `page`                                          |
+  | `ARTICLE_SECTION` | `section`                                       |
+  | `BRANDS`          | none, link to `url`                             |
+  | `EXTERNAL_LINK`   | none, link to `url`                             |
+  | `OTHER`           | none, link to `url`                             |
+
+  The articles listed in a `section` are read with `sectionArticle`.
+
+- Nested items are in `items`.
+- Without `input` you get the `header` menu. Ask for another one with `menu(input: { group: "footer" })`.
+
+## 2. A category
+
+```graphql
+{
+  category(input: { indexName: "obleceni" }) {
+    name
+    subcategories {
+      name
+      indexName
+    }
+    breadcrumbs {
+      name
+      indexName
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "category": {
+      "name": "Oblečení",
+      "subcategories": [
+        { "name": "Pro pány", "indexName": "pro-pany" },
+        { "name": "Pro děti", "indexName": "pro-deti" }
+      ],
+      "breadcrumbs": [{ "name": "Oblečení", "indexName": "obleceni" }]
+    }
+  }
+}
+```
+
+## 3. The products of a category
+
+`filteredCategoryProducts` returns one page of products together with the sorting and filters the shop offers for that category. `filteredBrandProducts` does the same for a brand.
+
+```graphql
+{
+  filteredCategoryProducts(input: { indexName: "obleceni", sortBy: "price", page: 1, perPage: 20 }) {
+    pageInfo {
+      page
+      totalPages
+      totalCount
+      hasNextPage
+    }
+    sortOptions {
+      code
+      label
+      isSelected
+    }
+    edges {
+      node {
+        name
+        indexName
+        image {
+          src
+        }
+        priceRange {
+          min {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+- **Paging.** `page` starts at 1 and `perPage` is at most 20. `pageInfo` tells you how many pages there are.
+- **Sorting.** `sortBy` takes one of the `code` values from `sortOptions`, for example `price`, `-price`, `bestseller` or `name`. Read them from the response instead of hard-coding them. An unknown value is answered with the code `BAD_REQUEST`.
+- **Filtering.** `filters` in the response lists what the category offers: the price range, parametric filters, flags, brands and in stock, each value with its product count and whether it is selected. Send the selection back in `minPrice`, `maxPrice`, `parametricFilters`, `flags`, `brands` and `inStock`. An unknown filter or value is answered with the code `BAD_REQUEST`.
+- **Prices.** A `Money` value is an `amount`, a decimal sent as a string, and a `currencyCode`. Parse `amount` as a decimal number and format it yourself: the catalogue sends `"500.00"`, the cart sends `"500"`. The currency follows the `X-Currency` header.
+
+## 4. A product
+
+```graphql
+{
+  product(input: { indexName: "columbia-squish-n--stuff" }) {
+    name
+    hasVariants
+    variants(input: { page: 1, perPage: 10 }) {
+      pageInfo {
+        totalCount
+      }
+      edges {
+        node {
+          id
+          name
+          code
+          price {
+            current {
+              amount
+              currencyCode
+            }
+          }
+          availability {
+            label
+            isAvailable
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "product": {
+      "name": "Columbia Squish N’ Stuff",
+      "hasVariants": false,
+      "variants": {
+        "pageInfo": { "totalCount": 1 },
+        "edges": [
+          {
+            "node": {
+              "id": "34",
+              "name": "Columbia Squish N’ Stuff",
+              "code": "0034",
+              "price": { "current": { "amount": "500.00", "currencyCode": "CZK" } },
+              "availability": { "label": "Skladem", "isAvailable": true }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+What the customer buys is always a **variant**. A product without variants (`hasVariants: false`) still has exactly one, and its `id` is what you add to the cart. Always take the `id` from `variants`, never from the product: the two are equal in this example only because the product has no variants. `variants` returns at most 10 per page, so read the next pages for a product with more.
+
+To search instead of browsing there is `searchProducts(input: { query: "…", page: 1, perPage: 20 })`. It is [not ready yet](#section/what-is-not-ready-yet).
+
+## 5. The cart
+
+### Create a cart
+
+```graphql
+mutation {
+  cartCreate {
+    cart {
+      id
+      checkoutUrl
+    }
+    userErrors {
+      code
+      message
+      field
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "cartCreate": {
+      "cart": {
+        "id": "<cart-id>",
+        "checkoutUrl": "/action/CheckoutBridge/index/?token=<token>"
+      },
+      "userErrors": []
+    }
+  }
+}
+```
+
+Keep `cart.id` on your server, in the customer's session. Whoever knows the id can read and change the cart, so treat it like a secret.
+
+### Add a product
+
+```graphql
+mutation {
+  cartProductAdd(input: { cartId: "<cart-id>", variantId: "34", amount: 2 }) {
+    cart {
+      items {
+        id
+        amount
+        variant {
+          name
+        }
+        price {
+          total {
+            amount
+            currencyCode
+          }
+        }
+      }
+      price {
+        total {
+          inclVat {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
+    userErrors {
+      code
+      message
+      field
+    }
+    warnings {
+      code
+      message
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "cartProductAdd": {
+      "cart": {
+        "items": [
+          {
+            "id": "6afdb78ed1c5f",
+            "amount": 2,
+            "variant": { "name": "Columbia Squish N’ Stuff" },
+            "price": { "total": { "amount": "1000", "currencyCode": "CZK" } }
+          }
+        ],
+        "price": { "total": { "inclVat": { "amount": "1000", "currencyCode": "CZK" } } }
+      },
+      "userErrors": [],
+      "warnings": []
+    }
+  }
+}
+```
+
+- Change an amount with `cartProductChange` and remove a line with `cartProductRemove`. Both take the `id` of the cart item (`items.id`), not the variant's. An amount of `0` is refused with the code `VALIDATION_FAILED`, so remove the line instead.
+- Read the cart again at any time with `cart(input: { cartId: "<cart-id>" })`.
+
+### Discount coupons
+
+Add a coupon with `cartDiscountCouponAdd` and remove it with `cartDiscountCouponRemove`. The coupons of a cart are in `appliedDiscounts`. `discount` is a `Money` value on a fixed coupon and a percentage on the other kind, so give the two an alias each, otherwise the query is refused with `GRAPHQL_VALIDATION_FAILED`:
+
+```graphql
+{
+  cart(input: { cartId: "<cart-id>" }) {
+    appliedDiscounts {
+      code
+      name
+      ... on FixedDiscountCoupon {
+        fixed: discount {
+          amount
+          currencyCode
+        }
+      }
+      ... on PercentageDiscountCoupon {
+        percent: discount
+      }
+    }
+  }
+}
+```
+
+### Always check `userErrors`
+
+A cart mutation that cannot be carried out still answers HTTP `200` without `errors`. The reason is in `userErrors`, and `cart` is `null`:
+
+```json
+{
+  "data": {
+    "cartProductAdd": {
+      "cart": null,
+      "userErrors": [{ "code": "PRODUCT_VARIANT_NOT_FOUND", "message": "Product variant not found", "field": null }]
+    }
+  }
+}
+```
+
+Select `userErrors` in every cart mutation and treat a non-empty list as a failure. `warnings` report things that did not stop the change, such as a discount coupon that is already in the cart. The codes are listed under `CartUserErrorCode` and `CartWarningCode` in the schema reference.
+
+### Checkout
+
+The API has no mutation that places an order. Send the customer's browser to `shop.url` followed by `checkoutUrl`, and the order is finished in the shop's own checkout.
+
+`checkoutUrl` is a one-time link:
+
+- It works once. A link that was already opened leads to the shop's cart page instead of the checkout.
+- It expires 10 minutes after it was issued.
+- Every response that returns the cart carries a new one.
+
+So do not store the link or put it into a page. Read `cart { checkoutUrl }` at the moment the customer goes to the checkout, and redirect straight away.
+
+Once the customer places the order, the cart is gone: the `cart` query returns `null` and the cart mutations answer with `CART_NOT_FOUND` in `userErrors`. Start again with `cartCreate`.
+
+## Argument limits
+
+The API refuses a value outside these limits with the code `VALIDATION_FAILED`:
+
+| Argument                                                                           | Limit         |
+| ---------------------------------------------------------------------------------- | ------------- |
+| `page`                                                                             | at least 1    |
+| `perPage` of product listings, search, ratings, discussion posts and articles      | 1 to 20       |
+| `perPage` of `variants`                                                            | 1 to 10       |
+| `limit`                                                                            | at least 1    |
+| `amount` in `cartProductAdd` and `cartProductChange`                               | at least 0.001 |
+
+# Errors
+
+An error is reported in the `errors` list of the response. Each one has a `message` for you to read and `extensions.code` for your code to branch on:
+
+```json
+{
+  "errors": [
+    {
+      "message": "validation failed: condition max 20 not met",
+      "path": ["searchProducts", "input", "perPage"],
+      "extensions": { "code": "VALIDATION_FAILED", "requestId": "0198c1a2-7b1e-7c3a-9a55-2f1d0c9e4b77" }
+    }
+  ],
+  "data": null
+}
+```
+
+- Branch on `extensions.code`, never on `message`. Messages can change.
+- `extensions.requestId` is the same value as the `X-Request-Id` response header. Quote it when you report a problem.
+- **HTTP `200` does not mean success.** Errors raised while the query runs come back with `200`. Check `errors` in every response.
+
+## The request was refused
+
+These answers come before the query runs. Nothing is returned in `data` and nothing is charged to your budget.
+
+| Status | Code                          | What happened                                                           | What to do                                                |
+| ------ | ----------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| `200`  | `PROJECT_NOT_FOUND`           | The domain is not a shop, or the Headless API is not active for it.     | Check the domain and that the API is active for the shop. |
+| `200`  | `PROJECT_CONTEXT_UNAVAILABLE` | The shop could not be looked up.                                        | Retry later.                                              |
+| `200`  | `FORBIDDEN`                   | The operation has more than one mutation.                               | Send each mutation in its own request.                    |
+| `400`  | `BAD_REQUEST`                 | The body is not valid JSON, or `X-Language` or `X-Currency` is invalid. | Fix the request.                                          |
+| `401`  | `UNAUTHENTICATED`             | The access token is missing, invalid or expired.                        | See [Authentication](#section/authentication).                |
+| `422`  | `GRAPHQL_PARSE_FAILED`        | The query is not valid GraphQL.                                         | Fix the query.                                            |
+| `422`  | `GRAPHQL_VALIDATION_FAILED`   | The query asks for a field or argument the schema does not have.        | Check the query against the schema.   |
+| `422`  | `COMPLEXITY_LIMIT_EXCEEDED`   | The query costs more than 20 000.                                       | See [Query cost](#section/query-cost).                        |
+| `422`  | `QUERY_COST_OVER_BUDGET`      | The query costs more than your whole budget.                            | See [Rate limits](#section/rate-limits).                      |
+| `429`  | `BUDGET_EXHAUSTED`            | Your budget does not cover the query right now.                         | Wait for `Retry-After` seconds, then retry.               |
+| `503`  | `BUDGET_UNAVAILABLE`          | The budget could not be checked.                                        | Retry later.                                              |
+
+## The query ran and failed
+
+These come back with HTTP `200`. The query was charged to your budget.
+
+| Code                | What happened                                                                                  | What to do                      |
+| ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------- |
+| `VALIDATION_FAILED` | An argument is outside the limits the schema declares with `@validate`, such as `perPage: 21`. | Fix the argument.               |
+| `BAD_REQUEST`       | An argument has a value the shop does not accept, such as an unknown `sortBy`.                 | Fix the argument.               |
+| `NOT_FOUND`         | A field had no data to return.                                                                 | Treat the field as absent.      |
+| `UNAVAILABLE`       | The shop did not answer in time.                                                               | Retry later.                    |
+| `INTERNAL`          | Something went wrong on our side.                                                              | Report it with the `requestId`. |
+
+An error with a `path` belongs to one field. The rest of `data` can still be filled in, so a response can carry both `data` and `errors`.
+
+## What is not an error
+
+- **Nothing found.** `category`, `product` and `cart` return `null` when nothing matches the input. There is no entry in `errors`.
+- **A cart change that was refused.** Cart mutations report it in `userErrors` of their result, with HTTP `200` and no `errors`. See [Building a storefront](#section/building-a-storefront).
+
+## What to retry
+
+Retry only these:
+
+- `429 BUDGET_EXHAUSTED`, after `Retry-After`,
+- `503 BUDGET_UNAVAILABLE`, `UNAVAILABLE` and `PROJECT_CONTEXT_UNAVAILABLE`, after a short wait,
+- `401 UNAUTHENTICATED`, once, after exchanging a new access token.
+
+The token exchange at `/action/HeadlessApi/token/` has its own plain JSON errors. They are described in [Authentication](#section/authentication).
+
+# Query cost
+
+Every query has a cost. It is calculated from the query itself, before the query runs, so the same query always costs the same. The cost decides whether the query is accepted and how much of your [budget](#section/rate-limits) it uses.
+
+You rarely have to calculate it yourself: every response [reports what the query cost](#section/query-cost/reading-the-cost-of-a-query). The rules below explain the number and help when a query is refused as too expensive.
+
+## How the cost is calculated
+
+```
+cost of a field = 1 + items × (cost of the fields selected inside it)
+```
+
+- A field costs 1. A field carrying `@cost(weight: N)` in the schema reference costs N instead.
+- `items` is 1 for a field that returns a single value or object.
+- For a field that returns a list, `items` is the number of items it can return:
+  - the value of its `perPage` or `limit` argument,
+  - the number of names in its `indexNames` argument,
+  - 10 when the list takes none of these.
+- A paginated field (one taking `perPage`) already multiplies everything inside it, so the `edges` list of its connection is not multiplied again.
+
+### Example
+
+```graphql
+{
+  products(input: { indexNames: ["a", "b"] }) {
+    name
+    variants(input: { page: 1, perPage: 10 }) {
+      edges {
+        node {
+          id
+          availability {
+            type
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+| Field          | Calculation                           | Cost |
+| -------------- | ------------------------------------- | ---- |
+| `availability` | 1 + 1 × 1 (`type`)                    | 2    |
+| `node`         | 1 + 1 × (1 for `id` + 2)              | 4    |
+| `edges`        | 1 + 1 × 4                             | 5    |
+| `variants`     | 1 + 10 × 5 (`perPage: 10`)            | 51   |
+| `products`     | 1 + 2 × (1 for `name` + 51), 2 names  | 105  |
+
+The query costs 105.
+
+## The limit per query
+
+A single query can cost at most **20 000**. A more expensive one is refused with HTTP `422` and the code `COMPLEXITY_LIMIT_EXCEEDED`, and it does not run:
+
+```json
+{
+  "errors": [
+    {
+      "message": "operation has complexity 24012, which exceeds the limit of 20000",
+      "extensions": { "code": "COMPLEXITY_LIMIT_EXCEEDED" }
+    }
+  ]
+}
+```
+
+To make a query cheaper, ask for a smaller `perPage` or `limit`, avoid lists nested in lists, and select only the fields you use.
+
+A `limit` argument has no maximum of its own in the schema. The cost limit is what bounds it: a large `limit` with lists nested inside it is refused here.
+
+## Reading the cost of a query
+
+The response to a query reports what it cost in `extensions.cost`:
+
+```json
+{
+  "data": {},
+  "extensions": {
+    "cost": {
+      "queryCost": 105,
+      "budget": {
+        "limit": 8100000,
+        "remaining": 8099895,
+        "resetInSeconds": 1
+      }
+    }
+  }
+}
+```
+
+| Field                   | Meaning                                                                |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `queryCost`             | What was charged for this query. A query costing less than 70 is charged 70. |
+| `budget.limit`          | The size of your whole budget.                                         |
+| `budget.remaining`      | What is left of the budget after this query.                           |
+| `budget.resetInSeconds` | Seconds until the budget is full again if you send nothing more.       |
+
+# Rate limits
+
+The API does not limit the number of requests. It limits how much [query cost](#section/query-cost) you spend over time.
+
+## The budget
+
+Each merchant token has a budget. All access tokens exchanged from the same merchant token share it.
+
+- The budget holds **8 100 000** cost points.
+- It refills continuously by **9 000** points per second, so an empty budget is full again in 15 minutes.
+- Every query is charged its cost before it runs, at least 70 points. The charge stays even when the query fails afterwards.
+- A request that is refused for the budget is not charged.
+
+These numbers can change while the API is in beta. Read the current state from `extensions.cost.budget` in every response instead of hard-coding them.
+
+## Response headers
+
+| Header                       | Meaning                                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `X-RateLimit-Bucket-Filling` | How much of the budget is used, as `used/200`. `0/200` is a full budget, `200/200` an empty one. The value is rounded up. |
+| `Retry-After`                | Seconds to wait before the request can succeed. Sent only with a `429`.                                                   |
+
+## When the budget runs out
+
+| Status | Code                     | What happened                                                    | What to do                                      |
+| ------ | ------------------------ | ---------------------------------------------------------------- | ----------------------------------------------- |
+| `429`  | `BUDGET_EXHAUSTED`       | The budget does not cover this query right now.                  | Wait for `Retry-After` seconds, then retry.     |
+| `422`  | `QUERY_COST_OVER_BUDGET` | The query alone costs more than the whole budget.                | Waiting does not help. Make the query cheaper.  |
+| `503`  | `BUDGET_UNAVAILABLE`     | The budget could not be checked.                                 | Retry later.                                    |
+
+A refused query does not run. A `429` looks like this:
+
+```
+HTTP/1.1 429 Too Many Requests
+X-RateLimit-Bucket-Filling: 200/200
+Retry-After: 3
+```
+
+```json
+{
+  "errors": [
+    {
+      "message": "The budget of this access token is used up; retry once it refills",
+      "extensions": { "code": "BUDGET_EXHAUSTED", "requestId": "0198c1a2-7b1e-7c3a-9a55-2f1d0c9e4b77" }
+    }
+  ],
+  "extensions": {
+    "cost": {
+      "queryCost": 20000,
+      "budget": { "limit": 8100000, "remaining": 1200, "resetInSeconds": 900 }
+    }
+  }
+}
+```
+
+## Staying within the budget
+
+- Watch `extensions.cost.budget.remaining` and slow down before it reaches zero.
+- Cache responses that do not change between requests, such as the shop's settings or the menu.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+directive @cost(weight: Int!, measured: Boolean = true) on FIELD_DEFINITION
+
+directive @validate(min: Float, max: Float) on ARGUMENT_DEFINITION | INPUT_FIELD_DEFINITION
+
+type Brand {
+  id: ID!
+  name: String!
+  indexName: String!
+  webUrl: String
+  description: HTML
+  contact: BrandContact
+  europeanResellerContact: BrandContact
+  metaTitle: String
+  metaDescription: String
+}
+
+type BrandContact {
+  companyName: String
+  email: String
+  postalAddress: String
+}
+
+type Cart {
+  id: ID!
+  checkoutUrl: String!
+  items: [CartItem!]!
+  price: CartPrice!
+  appliedDiscounts: [DiscountCoupon!]!
+  gifts: [ProductVariant!]!
+  giftSelection: CartGiftSelection
+  nextVolumeDiscount: CartVolumeDiscount
+  freeShipping: CartFreeShipping
+  minimalOrderValue: CartMinimalOrderValue
+  estimatedDelivery: Time
+  downPayments: [CartDownPayment!]!
+}
+
+type CartDownPayment {
+  id: ID!
+  code: String!
+  label: String!
+  amount: Float!
+  unitPrice: Money!
+  totalPrice: Money!
+  unit: String!
+}
+
+type CartFreeShipping {
+  isFree: Boolean!
+  remaining: Money!
+  threshold: Money!
+}
+
+type CartGiftSelection {
+  available: [ProductVariant!]!
+  selected: ProductVariant!
+  nextFreeGift: CartNextFreeGift
+}
+
+type CartItem {
+  id: ID!
+  variant: ProductVariant!
+  availability: CartItemAvailability!
+  amount: Float!
+  price: CartItemPrice!
+  discount: CartItemDiscount
+  surcharges: [CartItemSurcharge!]!
+  issues: [CartItemIssue!]!
+}
+
+type CartItemAvailability {
+  type: ProductAvailabilityType!
+  label: String!
+  stockAmount: String
+  warehouseStocks: [String!]
+}
+
+type CartItemDiscount {
+  value: Percent!
+  descriptions: [String!]!
+}
+
+type CartItemIssue {
+  code: CartItemIssueCode!
+  message: String!
+}
+
+enum CartItemIssueCode {
+  NOT_ORDERABLE
+  OUT_OF_STOCK
+  INSUFFICIENT_STOCK
+  SET_INSUFFICIENT_STOCK
+  BELOW_MINIMUM
+  ABOVE_MAXIMUM
+  UNKNOWN
+}
+
+type CartItemPrice {
+  perUnit: Money!
+  perUnitDescription: String
+  total: Money!
+  unit: String!
+}
+
+type CartItemSurcharge {
+  id: ID!
+  label: String!
+  value: String!
+}
+
+input CartItemSurchargeParameterInput {
+  id: ID!
+  valueId: ID!
+}
+
+type CartMinimalOrderValue {
+  isReached: Boolean!
+  remaining: Money!
+  threshold: Money!
+}
+
+type CartMutationResult {
+  cart: Cart
+  userErrors: [CartUserError!]!
+  warnings: [CartWarning!]!
+}
+
+type CartNextFreeGift {
+  remaining: Money!
+  threshold: Money!
+}
+
+type CartPrice {
+  items: CartPriceBreakdown!
+  total: CartPriceBreakdown!
+}
+
+type CartPriceBreakdown {
+  inclVat: Money!
+  exclVat: Money!
+}
+
+type CartUserError {
+  code: CartUserErrorCode!
+  message: String!
+  field: [String!]
+}
+
+enum CartUserErrorCode {
+  CART_NOT_FOUND
+  DISCOUNT_COUPON_CODE_NOT_FOUND
+  GIFT_NOT_FOUND
+  PRODUCT_VARIANT_NOT_FOUND
+  SURCHARGE_PARAMETER_NOT_FOUND
+  SURCHARGE_VALUE_NOT_FOUND
+  SURCHARGE_VALUE_INVALID
+  SURCHARGE_REQUIRED_MISSING
+  ITEM_NOT_FOUND
+  ITEM_NOT_CHANGEABLE
+  ITEM_NOT_REMOVABLE
+  NOT_ORDERABLE
+  OUT_OF_STOCK
+  INSUFFICIENT_STOCK
+  SET_INSUFFICIENT_STOCK
+  BELOW_MINIMUM
+  ABOVE_MAXIMUM
+  UNKNOWN
+}
+
+type CartVolumeDiscount {
+  discount: Percent!
+  remaining: Money!
+  threshold: Money!
+}
+
+type CartWarning {
+  code: CartWarningCode!
+  message: String!
+}
+
+enum CartWarningCode {
+  DISCOUNT_COUPON_CODE_ALREADY_PRESENT
+  DISCOUNT_COUPON_CODE_INVALID
+  GIFT_ALREADY_PRESENT
+  GIFT_INVALID
+  UNKNOWN
+}
+
+type Category {
+  id: ID!
+  name: String!
+  indexName: String!
+  url: String!
+  linkName: String
+  description: HTML
+  secondDescription: HTML
+  image: String
+  ogImage: String
+  metaTitle: String
+  metaDescription: String
+  canonicalLinkUrl: String
+  subcategories: [Category!]!
+  breadcrumbs: [Category!]!
+}
+
+type Currency {
+  id: ID!
+  code: CurrencyCode!
+  name: String!
+  symbol: String!
+  isDefault: Boolean!
+}
+
+"""ISO 4217"""
+enum CurrencyCode {
+  CZK
+  EUR
+  GBP
+  USD
+  HUF
+  RON
+  PLN
+}
+
+""""19.50", "99.99", etc."""
+scalar Decimal
+
+interface DiscountCoupon {
+  id: ID!
+  type: DiscountCouponType!
+  name: String!
+  code: String!
+}
+
+enum DiscountCouponType {
+  FIXED
+  PERCENTAGE
+}
+
+type DiscussionPost {
+  id: ID!
+  email: String!
+  fullName: String
+  title: String
+  message: String!
+  date: Time!
+  replies: [DiscussionPostReply!]!
+}
+
+type DiscussionPostConnection {
+  edges: [DiscussionPostEdge!]!
+  pageInfo: PageInfo!
+}
+
+type DiscussionPostEdge {
+  node: DiscussionPost!
+}
+
+type DiscussionPostReply {
+  id: ID!
+  email: String!
+  fullName: String
+  title: String
+  message: String!
+  date: Time!
+}
+
+type FilteredProductConnection {
+  edges: [FilteredProductEdge!]!
+  pageInfo: PageInfo!
+  """
+  Options the current selection leaves empty stay listed with productCount 0.
+  """
+  filters: ProductFilters!
+  sortOptions: [SortOption!]!
+}
+
+type FilteredProductEdge {
+  node: Product!
+}
+
+type FixedDiscountCoupon implements DiscountCoupon {
+  id: ID!
+  type: DiscountCouponType!
+  name: String!
+  code: String!
+  discount: Money!
+}
+
+"""HTML string"""
+scalar HTML
+
+type HomepageProductsGroup {
+  id: ID!
+  name: String!
+  products: [Product!]!
+}
+
+type Image {
+  id: ID!
+  src: String!
+  description: String
+  height: Int
+  width: Int
+}
+
+type Language {
+  id: ID!
+  code: String!
+  name: String!
+  isDefault: Boolean!
+}
+
+type MenuItem {
+  id: ID!
+  title: String!
+  url: String!
+  openInNewTab: Boolean!
+  type: MenuItemType!
+  items: [MenuItem!]
+  indexName: String
+  imageUrl: String
+}
+
+enum MenuItemType {
+  ARTICLE_SECTION
+  ARTICLE
+  CATEGORY
+  EXTERNAL_LINK
+  BRANDS
+  OTHER
+}
+
+"""Used for representing monetary values"""
+type Money {
+  amount: Decimal!
+  currencyCode: CurrencyCode!
+}
+
+type Mutation {
+  cartCreate: CartMutationResult!
+  cartDiscountCouponAdd(input: MutationCartDiscountCouponAddInput!): CartMutationResult!
+  cartDiscountCouponRemove(input: MutationCartDiscountCouponRemoveInput!): CartMutationResult!
+  cartGiftChange(input: MutationCartGiftChangeInput!): CartMutationResult!
+  cartProductAdd(input: MutationCartProductAddInput!): CartMutationResult!
+  cartProductChange(input: MutationCartProductChangeInput!): CartMutationResult!
+  cartProductRemove(input: MutationCartProductRemoveInput!): CartMutationResult!
+}
+
+input MutationCartDiscountCouponAddInput {
+  cartId: String!
+  couponCode: String!
+}
+
+input MutationCartDiscountCouponRemoveInput {
+  cartId: String!
+  couponCode: String!
+}
+
+input MutationCartGiftChangeInput {
+  cartId: String!
+  giftId: ID!
+}
+
+input MutationCartProductAddInput {
+  cartId: String!
+  variantId: ID!
+  amount: Float! @validate(min: 0.001)
+  surcharges: [CartItemSurchargeParameterInput!]
+}
+
+input MutationCartProductChangeInput {
+  cartId: String!
+  itemId: ID!
+  amount: Float! @validate(min: 0.001)
+}
+
+input MutationCartProductRemoveInput {
+  cartId: String!
+  itemId: ID!
+}
+
+type Page {
+  id: ID!
+  title: String!
+  indexName: String!
+  description: HTML!
+  url: String!
+  ogImage: String
+  metaTitle: String
+  metaDescription: String
+  canonicalLinkUrl: String
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  page: Int!
+  totalPages: Int!
+  totalCount: Int!
+}
+
+type ParametricFilter {
+  id: ID!
+  label: String!
+  code: String!
+  description: String
+  values: [ParametricFilterValue!]!
+}
+
+input ParametricFilterInput {
+  """A `filters.parametric[].code`."""
+  code: String!
+  """Value ids of that filter, from its `values[].id`."""
+  valueIds: [ID!]!
+}
+
+enum ParametricFilterType {
+  TEXT
+  COLOR
+  IMAGE
+}
+
+type ParametricFilterValue {
+  id: ID!
+  type: ParametricFilterType!
+  code: String!
+  label: String!
+  isSelected: Boolean!
+  productCount: Int!
+  color: String
+  image: String
+}
+
+type PaymentMethod {
+  id: ID!
+  name: String!
+  description: String
+}
+
+"""A percent value"""
+scalar Percent
+
+type PercentageDiscountCoupon implements DiscountCoupon {
+  id: ID!
+  type: DiscountCouponType!
+  name: String!
+  code: String!
+  discount: Percent!
+}
+
+type PriceDiscount {
+  from: Money!
+  inPercent: Int!
+}
+
+type PriceFilter {
+  label: String!
+  range: PriceRange!
+  selectedRange: PriceRange
+}
+
+type PriceRange {
+  min: Money!
+  max: Money!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  indexName: String!
+  url: String
+  description: HTML!
+  shortDescription: HTML
+  metaTitle: String
+  metaDescription: String
+  hasVariants: Boolean!
+  variants(input: ProductVariantsInput!): ProductVariantConnection!
+  """
+  Whether the product's visibility setting lets the requesting customer buy it. Stock is not part of it, see `earliestAvailability`.
+  """
+  isOrderable: Boolean!
+  brand: Brand
+  defaultCategory: Category
+  categories: [Category!]!
+  image: Image
+  images: [Image!]!
+  warranty: ProductWarranty
+  flags: [ProductFlag!]!
+  ratings(input: ProductRatingsInput!): ProductRatingConnection!
+  ratingSummary: ProductRatingSummary
+  relatedProducts(input: ProductRelatedProductsInput!): [Product!]!
+  similarProducts(input: ProductSimilarProductsInput!): [Product!]!
+  earliestAvailability: ProductAvailability
+  priceRange: ProductPriceRange!
+  xyDiscount: ProductXYDiscount
+  gifts: [ProductVariant!]!
+  relatedFiles: [ProductFile!]!
+  relatedYoutubeVideos: [ProductYoutubeVideo!]!
+  surchargeParameters: [ProductSurchargeParameter!]!
+  descriptiveParameters: [ProductDescriptiveParameter!]!
+  filteringParameters: [ProductFilteringParameter!]!
+  discussionPosts(input: ProductDiscussionPostsInput!): DiscussionPostConnection!
+}
+
+type ProductAvailability {
+  type: ProductAvailabilityType!
+  label: String!
+  isAvailable: Boolean!
+  deliveryTime: Time
+  stockAmount: String
+  unit: String
+  """CSS hex, e.g. #d00000"""
+  color: String
+}
+
+enum ProductAvailabilityType {
+  IN_STOCK
+  ORDERED
+  ON_REQUEST
+  SOLD_OUT
+  UNAVAILABLE
+  CUSTOM
+}
+
+type ProductConnection {
+  edges: [ProductEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ProductDescriptiveParameter {
+  id: ID!
+  label: String!
+  value: String
+  description: String
+}
+
+input ProductDiscussionPostsInput {
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 20)
+}
+
+type ProductEdge {
+  node: Product!
+}
+
+type ProductFile {
+  id: ID!
+  linkName: String
+  fileName: String!
+  url: String!
+  sizeInBytes: Int!
+}
+
+type ProductFilteringParameter {
+  id: ID!
+  label: String!
+  description: String
+  values: [ProductFilteringParameterValue!]!
+}
+
+type ProductFilteringParameterValue {
+  id: ID!
+  label: String!
+  url: String
+}
+
+type ProductFilters {
+  price: PriceFilter!
+  inStock: ParametricFilter
+  flags: ParametricFilter
+  brands: ParametricFilter
+  parametric: [ParametricFilter!]!
+}
+
+type ProductFlag {
+  id: ID!
+  code: String!
+  name: String!
+  color: String!
+}
+
+type ProductIdentifiers {
+  ean: String
+  isbn: String
+}
+
+type ProductOrderableAmount {
+  min: Float
+  max: Float
+}
+
+type ProductPhysicalProperties {
+  weightInGrams: Int
+  depthInCm: Int
+  heightInCm: Int
+  widthInCm: Int
+}
+
+type ProductPrice {
+  current: Money!
+  currentWithoutVat: Money!
+  discount: PriceDiscount
+}
+
+"""E.g. 100 EUR / 0.5 cm2"""
+type ProductPricePerUnit {
+  value: Money!
+  unitAmount: String!
+  unit: String!
+}
+
+type ProductPriceRange {
+  min: Money!
+  max: Money!
+}
+
+type ProductQuantityDiscount {
+  id: ID!
+  unitRange: UnitRange!
+  unit: String!
+  pricePerUnit: ProductPricePerUnit!
+  discount: Int!
+  moneySaved: Money!
+}
+
+type ProductRating {
+  id: ID!
+  fullName: String
+  description: String
+  score: Int!
+  createdAt: Time!
+}
+
+type ProductRatingConnection {
+  edges: [ProductRatingEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ProductRatingEdge {
+  node: ProductRating!
+}
+
+type ProductRatingSummary {
+  voteCount: Int!
+  averageRating: Float!
+  star1: Int!
+  star2: Int!
+  star3: Int!
+  star4: Int!
+  star5: Int!
+}
+
+input ProductRatingsInput {
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 20)
+}
+
+input ProductRelatedProductsInput {
+  limit: Int! @validate(min: 1)
+}
+
+input ProductSimilarProductsInput {
+  limit: Int! @validate(min: 1)
+}
+
+type ProductStock {
+  id: ID!
+  title: String!
+  """5, > 5, etc."""
+  stockAmount: String!
+  unit: String!
+  deliveryPoint: ProductStockDeliveryPoint
+}
+
+type ProductStockDeliveryPoint {
+  title: String!
+  address: String!
+}
+
+type ProductSurchargeParameter {
+  id: ID!
+  label: String!
+  code: String!
+  description: String
+  isRequired: Boolean!
+  values: [ProductSurchargeParameterValue!]!
+}
+
+type ProductSurchargeParameterValue {
+  id: ID!
+  code: String!
+  label: String!
+  price: Money!
+}
+
+type ProductVariant {
+  id: ID!
+  name: String!
+  unit: String!
+  code: String
+  image: Image
+  price: ProductPrice!
+  pricePerUnit: ProductPricePerUnit
+  orderableAmount: ProductOrderableAmount
+  physicalProperties: ProductPhysicalProperties
+  identifiers: ProductIdentifiers
+  quantityDiscounts: [ProductQuantityDiscount!]!
+  availability: ProductAvailability
+  stocks: [ProductStock!]!
+  product: Product!
+}
+
+type ProductVariantConnection {
+  edges: [ProductVariantEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ProductVariantEdge {
+  node: ProductVariant!
+}
+
+input ProductVariantsInput {
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 10)
+}
+
+type ProductWarranty {
+  id: ID!
+  name: String!
+  inMonths: Int
+}
+
+"""
+Represents "Buy X-amount of this product, get Y-amount of a (different) product free"
+"""
+type ProductXYDiscount {
+  id: ID!
+  x: Int!
+  y: Int!
+  description: HTML
+  termsUrl: String
+}
+
+type ProductYoutubeVideo {
+  id: ID!
+  title: String!
+  url: String!
+}
+
+type Query {
+  brand(input: QueryBrandInput!): Brand
+  brands: [Brand!]!
+  brandsByCategory(input: QueryBrandsByCategoryInput!): [Brand!]!
+  cart(input: QueryCartInput!): Cart
+  category(input: QueryCategoryInput!): Category
+  menu(input: QueryMenuInput): [MenuItem!]!
+  filteredCategoryProducts(input: QueryFilteredProductsInput!): FilteredProductConnection
+  filteredBrandProducts(input: QueryFilteredProductsInput!): FilteredProductConnection
+  product(input: QueryProductInput!): Product
+  products(input: QueryProductsInput!): [Product!]!
+  topSellingProducts(input: QueryTopSellingProductsInput!): [Product!]!
+  latestRatedProducts(input: QueryLatestRatedProductsInput!): [Product!]!
+  latestCommentedProducts(input: QueryLatestCommentedProductsInput!): [Product!]!
+  homepageProductsGroup(input: QueryHomepageProductsGroupInput!): HomepageProductsGroup
+  searchProducts(input: QuerySearchProductsInput!): SearchProductsConnection!
+  searchCategories(input: QuerySearchCategoriesInput!): [Category!]!
+  searchBrands(input: QuerySearchBrandsInput!): [Brand!]!
+  section(input: QuerySectionInput!): Section
+  sectionArticle(input: QuerySectionArticleInput!): SectionArticle
+  page(input: QueryPageInput!): Page
+  shop: Shop!
+}
+
+input QueryBrandInput {
+  indexName: String!
+}
+
+input QueryBrandsByCategoryInput {
+  indexName: String!
+}
+
+input QueryCartInput {
+  cartId: String!
+}
+
+input QueryCategoryInput {
+  indexName: String!
+}
+
+input QueryFilteredProductsInput {
+  indexName: String!
+  minPrice: Decimal
+  maxPrice: Decimal
+  """
+  Values of one filter are ORed, filters are ANDed. Ids come from `filters.parametric`.
+  """
+  parametricFilters: [ParametricFilterInput!]
+  """Only products in stock."""
+  inStock: Boolean
+  """
+  Flag ids from `filters.flags` values; ANDed: a product needs every selected flag.
+  """
+  flags: [ID!]
+  """Brand ids from `filters.brands` values; ORed."""
+  brands: [ID!]
+  sortBy: String
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 20)
+}
+
+"""
+No `id` reads as no group, so a block whose group is not picked yet asks without an error.
+"""
+input QueryHomepageProductsGroupInput {
+  id: ID
+  limit: Int! @validate(min: 1)
+}
+
+input QueryLatestCommentedProductsInput {
+  limit: Int! @validate(min: 1)
+}
+
+input QueryLatestRatedProductsInput {
+  limit: Int! @validate(min: 1)
+}
+
+input QueryMenuInput {
+  """
+  Menu group index name as set up in the admin menu manager (`header`, `footer`, `information`, …).
+  Omit the whole input for `header`. An unknown group yields an empty list.
+  """
+  group: String!
+}
+
+input QueryPageInput {
+  indexName: String!
+}
+
+"""
+Identifies the product by `id` or by `indexName`; `id` wins when both are set. Neither set reads as no product.
+"""
+input QueryProductInput {
+  id: ID
+  indexName: String
+}
+
+input QueryProductsInput {
+  indexNames: [String!]!
+}
+
+input QuerySearchBrandsInput {
+  query: String!
+}
+
+input QuerySearchCategoriesInput {
+  query: String!
+}
+
+input QuerySearchProductsInput {
+  query: String!
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 20)
+}
+
+input QuerySectionArticleInput {
+  indexName: String!
+}
+
+input QuerySectionInput {
+  indexName: String!
+}
+
+input QueryTopSellingProductsInput {
+  limit: Int! @validate(min: 1)
+}
+
+type SearchProductEdge {
+  node: Product!
+}
+
+type SearchProductsConnection {
+  edges: [SearchProductEdge!]!
+  pageInfo: PageInfo!
+}
+
+type Section {
+  id: ID!
+  title: String!
+  indexName: String!
+  description: String!
+  url: String!
+  ogImage: String
+  metaTitle: String
+  metaDescription: String
+  canonicalLinkUrl: String
+  articles(input: SectionArticlesInput!): SectionArticleConnection!
+  """
+  The section's visible ancestors followed by the section itself, root first. Home is not included.
+  """
+  breadcrumbs: [Section!]!
+}
+
+type SectionArticle {
+  id: ID!
+  title: String!
+  indexName: String!
+  shortDescription: HTML!
+  description: HTML!
+  url: String!
+  image: Image
+  ogImageUrl: String
+  metaTitle: String
+  metaDescription: String
+  publishDate: Time!
+  changeDate: Time!
+  """
+  The article's home section, the one its URL is built from; null when that section is hidden. Its breadcrumbs are the article's trail.
+  """
+  section: Section
+}
+
+type SectionArticleConnection {
+  edges: [SectionArticleEdge!]!
+  pageInfo: PageInfo!
+}
+
+type SectionArticleEdge {
+  node: SectionArticle!
+}
+
+input SectionArticlesInput {
+  page: Int! @validate(min: 1)
+  perPage: Int! @validate(min: 1, max: 20)
+}
+
+type ShippingMethod {
+  id: ID!
+  name: String!
+}
+
+type Shop {
+  id: ID!
+  title: String!
+  subtitle: String
+  url: String!
+  defaultLanguage: Language!
+  languages: [Language!]!
+  defaultCurrency: Currency!
+  currencies: [Currency!]!
+  contact: ShopContact
+  socialLinks: ShopSocialLinks
+  cookieSettings: ShopCookieSettings!
+  siteAgreement: ShopSiteAgreement
+  paymentMethods: [PaymentMethod!]!
+  shippingMethods: [ShippingMethod!]!
+}
+
+type ShopContact {
+  email: String
+  phone: String
+  mobilePhone: String
+  contactPerson: String
+  contactPhotoUrl: String
+}
+
+type ShopCookieSettings {
+  showNotice: Boolean!
+  notice: HTML
+  showRejectAllButton: Boolean!
+  consentTtlDays: Int!
+}
+
+type ShopSiteAgreement {
+  isRequired: Boolean!
+  level: SiteAgreementLevel!
+  message: String
+  declinedRedirectUrl: String
+  daysToRepeat: Int
+}
+
+type ShopSocialLinks {
+  facebook: SocialLink
+  instagram: SocialLink
+  x: SocialLink
+  youtube: SocialLink
+  tiktok: SocialLink
+  messenger: SocialLink
+  whatsapp: SocialLink
+}
+
+enum SiteAgreementLevel {
+  OFF
+  INFORMATIONAL
+  REQUIRES_CONSENT
+}
+
+type SocialLink {
+  url: String!
+  label: String
+}
+
+type SortOption {
+  id: ID!
+  code: String!
+  label: String!
+  isSelected: Boolean!
+  isSelectedByDefault: Boolean!
+}
+
+"""
+RFC3339Nano format, e.g.
+2006-01-02T15:04:05.999999999Z07:00
+"""
+scalar Time
+
+type UnitRange {
+  from: Int!
+  to: Int
+}

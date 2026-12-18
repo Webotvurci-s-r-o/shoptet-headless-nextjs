@@ -1,0 +1,9 @@
+{
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1152",
+  "quality": "medium",
+  "output_format": "jpeg",
+  "output_compression": 85,
+  "suffix": "Professional studio packshot of the product alone, centred, on a pure seamless white background (#ffffff), very generous empty white margin around the product (product fills only about 45% of the frame width and sits in the middle), soft diffuse light, a soft natural contact shadow beneath it, 4:3 landscape frame, neutral muted natural colours, sharp focus, no text, no logos, no brand names, no people, no props, no other objects.",
+  "categorySuffix": "Professional studio still life of the arranged objects only, on a pure seamless white background (#ffffff), very generous empty white margin around the group (group fills only about 45% of the frame width and sits in the middle), soft diffuse light, soft natural contact shadows, 4:3 landscape frame, neutral muted natural colours, sharp focus, no text, no logos, no brand names, no people."
+}

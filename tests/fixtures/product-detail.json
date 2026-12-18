@@ -1,0 +1,136 @@
+{
+ "product": {
+  "id": "21",
+  "name": "Nike The Next",
+  "indexName": "nike-the-next",
+  "url": "https://656562.myshoptet.com/panske-obleceni/nike-the-next/",
+  "description": "<p>Toto tričko není potřeba nijak dlouze popisovat. Jedná se o klasický model Nike na normální nošení, nicméně vás nezklame ani při sportu. Má jednoduchý design s výrazným nápisem \"The Next\" na hrudi, podle čehož dostalo i název.</p>",
+  "shortDescription": "Bavlněné pánské tričko Nike vytvořené na běžné nošení s jednoduchým, ale poměrně výrazným designem. Pokud hledáte něco pohodlného, je tu pro vás.",
+  "metaTitle": "Nike The Next - Webotvůrci PREMIUM",
+  "metaDescription": "Nike The Next. Bavlněné pánské tričko Nike vytvořené na běžné nošení s jednoduchým, ale poměrně výrazným designem. Pokud hledáte něco pohodlného, je tu pro vás.",
+  "hasVariants": true,
+  "isOrderable": true,
+  "brand": {
+   "name": "Nike",
+   "indexName": "nike"
+  },
+  "defaultCategory": {
+   "name": "Pánské oblečení",
+   "indexName": "panske-obleceni",
+   "url": "https://656562.myshoptet.com/panske-obleceni/",
+   "breadcrumbs": [
+    {
+     "name": "Oblečení",
+     "indexName": "obleceni",
+     "url": "https://656562.myshoptet.com/obleceni/"
+    },
+    {
+     "name": "Pánské oblečení",
+     "indexName": "panske-obleceni",
+     "url": "https://656562.myshoptet.com/panske-obleceni/"
+    }
+   ]
+  },
+  "image": {
+   "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg?6687e6a7",
+   "description": null,
+   "width": 423,
+   "height": 318
+  },
+  "images": [
+   {
+    "id": "152",
+    "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg?6687e6a7",
+    "description": null,
+    "width": 423,
+    "height": 318
+   }
+  ],
+  "flags": [],
+  "earliestAvailability": {
+   "type": "IN_STOCK",
+   "label": "Skladem",
+   "isAvailable": true,
+   "deliveryTime": null,
+   "stockAmount": "0",
+   "unit": "ks",
+   "color": "#009901"
+  },
+  "priceRange": {
+   "min": {
+    "amount": "260.00",
+    "currencyCode": "CZK"
+   },
+   "max": {
+    "amount": "260.00",
+    "currencyCode": "CZK"
+   }
+  },
+  "ratingSummary": null,
+  "descriptiveParameters": [],
+  "variants": {
+   "pageInfo": {
+    "hasNextPage": false,
+    "totalCount": 2
+   },
+   "edges": [
+    {
+     "node": {
+      "id": "398",
+      "name": "Nike The Next XL",
+      "unit": "ks",
+      "code": "21/XL",
+      "image": {
+       "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg",
+       "description": null,
+       "width": null,
+       "height": null
+      },
+      "price": {
+       "current": {
+        "amount": "260.00",
+        "currencyCode": "CZK"
+       },
+       "discount": null
+      },
+      "availability": {
+       "type": "IN_STOCK",
+       "label": "Skladem",
+       "isAvailable": true,
+       "stockAmount": "0"
+      },
+      "orderableAmount": null
+     }
+    },
+    {
+     "node": {
+      "id": "401",
+      "name": "Nike The Next XXL",
+      "unit": "ks",
+      "code": "21/XXL",
+      "image": {
+       "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg",
+       "description": null,
+       "width": null,
+       "height": null
+      },
+      "price": {
+       "current": {
+        "amount": "260.00",
+        "currencyCode": "CZK"
+       },
+       "discount": null
+      },
+      "availability": {
+       "type": "IN_STOCK",
+       "label": "Skladem",
+       "isAvailable": true,
+       "stockAmount": "0"
+      },
+      "orderableAmount": null
+     }
+    }
+   ]
+  }
+ }
+}

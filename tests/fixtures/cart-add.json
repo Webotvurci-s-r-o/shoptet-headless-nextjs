@@ -1,0 +1,81 @@
+{
+ "cartProductAdd": {
+  "userErrors": [],
+  "warnings": [],
+  "cart": {
+   "items": [
+    {
+     "id": "6b1c1bd78f0b0",
+     "amount": 4,
+     "variant": {
+      "id": "398",
+      "name": "Nike The Next XL",
+      "code": "21/XL",
+      "image": {
+       "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg",
+       "description": null,
+       "width": null,
+       "height": null
+      },
+      "product": {
+       "name": "Nike The Next",
+       "indexName": "nike-the-next",
+       "url": "https://656562.myshoptet.com/panske-obleceni/nike-the-next/"
+      }
+     },
+     "availability": {
+      "type": "IN_STOCK",
+      "label": "Skladem"
+     },
+     "price": {
+      "perUnit": {
+       "amount": "260",
+       "currencyCode": "CZK"
+      },
+      "total": {
+       "amount": "1040",
+       "currencyCode": "CZK"
+      },
+      "unit": "ks"
+     },
+     "discount": {
+      "value": 0,
+      "descriptions": []
+     },
+     "issues": []
+    }
+   ],
+   "price": {
+    "items": {
+     "inclVat": {
+      "amount": "1040",
+      "currencyCode": "CZK"
+     }
+    },
+    "total": {
+     "inclVat": {
+      "amount": "1040",
+      "currencyCode": "CZK"
+     },
+     "exclVat": {
+      "amount": "859.5",
+      "currencyCode": "CZK"
+     }
+    }
+   },
+   "appliedDiscounts": [],
+   "freeShipping": {
+    "isFree": true,
+    "remaining": {
+     "amount": "0",
+     "currencyCode": "CZK"
+    },
+    "threshold": {
+     "amount": "0",
+     "currencyCode": "CZK"
+    }
+   },
+   "minimalOrderValue": null
+  }
+ }
+}

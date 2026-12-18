@@ -1,0 +1,8 @@
+title = "shoptet-headless-demo"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Shoptet GUIDs of demo categories and products (identifiers, not secrets)"
+paths = ['''data/catalog/state\.json''']

@@ -1,0 +1,635 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }   /* free-shipping meter 0..1 */
+
+/* ---------- Semantic colours (light) ---------- design v5 "Doma": white, ink, square; colour comes from product tones ----------
+   Names are kept from v4 (components use them); values follow docs/design/direction-v5.md §4. */
+:root {
+  --c-paper: #ffffff;
+  --c-paper-2: #f2f1ee;      /* = plate: packshot ground; ink-2 on it 5.9:1 */
+  --c-photo: #f2f1ee;
+  --c-lime: #e7e5e0;         /* limewash panel of a category; ink-2 on it 5.29:1 */
+  --c-ink: #1b1a17;          /* 17.4:1 on paper */
+  --c-ink-2: #5f5c56;        /* 6.66:1 */
+  --c-ink-3: #76736c;        /* 4.73:1, fine print and placeholders only */
+  --c-line: #dcdad5;
+  --c-accent: #1b1a17;       /* the CTA is ink, square (v5: no cobalt in the UI) */
+  --c-accent-hover: #000000;
+  --c-on-accent: #ffffff;
+  --c-tape: #1b1a17;         /* sale flag and reached free shipping: ink (v5: no yellow) */
+  --c-on-tape: #ffffff;
+  --c-sale: #b0272d;         /* 6.62:1 */
+  --c-ok: #2f6b3a;           /* 6.2:1 */
+  --c-warn: #9a5b00;
+  --c-scrim: rgb(27 26 23 / 0.45);
+  --c-panel: #1b1a17;        /* neutral dark surfaces: cookie bar, "Pod kapotou" panel */
+  --c-panel-2: #2c2a26;
+  --c-on-panel: #f2f1ee;
+  --c-on-panel-2: #c9c6bf;
+  --c-on-deep: var(--c-on-panel);      /* text on bg-w-deep (the world colour used as a solid band) */
+  --c-on-deep-2: var(--c-on-panel-2);
+  --c-lamp: #f2f1ee;         /* hairline light on the dark cookie panel (v5: neutral, not warm) */
+  --c-on-lamp: #1b1a17;
+  --c-hover: #f2f1ee;        /* hover wash behind ink text: the plate */
+
+  /* Tones = colours of things (a product decides, not a department): background + text on it. */
+  --c-tone-ochre: #d9a53b;  --c-on-ochre: #1b1a17;   /* 7.79:1 */
+  --c-tone-cobalt: #2a3fd4; --c-on-cobalt: #ffffff;  /* 7.61:1; lives only as the blanket/notebook tone */
+  --c-tone-brick: #b8462a;  --c-on-brick: #ffffff;   /* 5.32:1 */
+  --c-tone-wine: #6d1f2c;   --c-on-wine: #ffffff;    /* 11.15:1 */
+  --c-tone-moss: #3c5a3a;   --c-on-moss: #ffffff;    /* 7.73:1 */
+
+  /* Departments are a small mark only: hue + deep come from [data-world] (muted v5 tones); the planes below are neutral. */
+  --w-hue: #76736c; --w-deep: #1b1a17; --w-wash: #f2f1ee;
+  --w-wall: #f2f1ee; --w-stage: #1b1a17; --w-plinth: #e7e5e0;
+  color-scheme: light;
+}
+
+/* ---------- Worlds = departments (a mark, not a surface). Set data-world on the section/page root.
+   hue   : the small mark by the department name (menu, breadcrumb)
+   deep  : text colour of that mark's label, AA on paper (>= 5.3:1) ---------- */
+[data-world="wear"]  { --w-hue: #6d1f2c; --w-deep: #6d1f2c; }
+[data-world="acc"]   { --w-hue: #3c5a3a; --w-deep: #3c5a3a; }
+[data-world="home"]  { --w-hue: #d9a53b; --w-deep: #6f5008; }
+[data-world="table"] { --w-hue: #b8462a; --w-deep: #8f3319; }
+[data-world="desk"]  { --w-hue: #5f5c56; --w-deep: #1b1a17; }
+
+/* ---------- Dark: the shop after closing. Plate stays light so white-background packshots multiply into it. ---------- */
+.dark {
+  --c-paper: #161514; --c-paper-2: #201f1d;
+  --c-photo: #e4e2dd;
+  --c-lime: #262421;
+  --c-ink: #ece9e4; --c-ink-2: #bdb9b1; --c-ink-3: #a7a39b;
+  --c-line: #34322e;
+  --c-accent: #ece9e4; --c-accent-hover: #ffffff; --c-on-accent: #161514;   /* CTA turns light: ink on paper */
+  --c-tape: #ece9e4; --c-on-tape: #161514;
+  --c-sale: #e05a4f; --c-ok: #7fc08c; --c-warn: #f0b45a;
+  --c-scrim: rgb(0 0 0 / 0.62);
+  --c-hover: #262421;
+  --c-panel: #0e0d0c; --c-panel-2: #201f1d;
+  --c-on-deep: #161514; --c-on-deep-2: #2a2825;   /* w-deep turns light in dark mode, so text on it turns dark */
+  --w-wash: #201f1d; --w-stage: #0e0d0c; --w-plinth: #262421;   /* wall stays the light plate: packshots multiply into it */
+  color-scheme: dark;
+}
+.dark [data-world="wear"],  .dark[data-world="wear"]  { --w-deep: #e2a3ae; }
+.dark [data-world="acc"],   .dark[data-world="acc"]   { --w-deep: #a9c9a5; }
+.dark [data-world="home"],  .dark[data-world="home"]  { --w-deep: #e8c26e; }
+.dark [data-world="table"], .dark[data-world="table"] { --w-deep: #f0a58f; }
+.dark [data-world="desk"],  .dark[data-world="desk"]  { --w-deep: #bdb9b1; }
+/* System preference: ThemeScript sets .dark/.light on <html> before paint (localStorage key vt-theme),
+   so no media-query duplicate is needed in the app. */
+
+/* ---------- Tailwind bridge ---------- */
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-on-accent: var(--c-on-accent);
+  --color-tape: var(--c-tape);
+  --color-on-tape: var(--c-on-tape);
+  --color-sale: var(--c-sale);
+  --color-ok: var(--c-ok);
+  --color-warn: var(--c-warn);
+  --color-scrim: var(--c-scrim);
+  --color-panel: var(--c-panel);
+  --color-panel-2: var(--c-panel-2);
+  --color-on-panel: var(--c-on-panel);
+  --color-on-panel-2: var(--c-on-panel-2);
+  --color-on-deep: var(--c-on-deep);
+  --color-on-deep-2: var(--c-on-deep-2);
+  --color-lamp: var(--c-lamp);
+  --color-on-lamp: var(--c-on-lamp);
+  --color-hover: var(--c-hover);
+  --color-photo: var(--c-photo);
+  --color-plate: var(--c-paper-2);
+  --color-lime: var(--c-lime);
+  --color-tone-ochre: var(--c-tone-ochre);   --color-on-ochre: var(--c-on-ochre);
+  --color-tone-cobalt: var(--c-tone-cobalt); --color-on-cobalt: var(--c-on-cobalt);
+  --color-tone-brick: var(--c-tone-brick);   --color-on-brick: var(--c-on-brick);
+  --color-tone-wine: var(--c-tone-wine);     --color-on-wine: var(--c-on-wine);
+  --color-tone-moss: var(--c-tone-moss);     --color-on-moss: var(--c-on-moss);
+  --color-w-hue: var(--w-hue);
+  --color-w-deep: var(--w-deep);
+  --color-w-wash: var(--w-wash);
+  --color-w-wall: var(--w-wall);
+  --color-w-stage: var(--w-stage);
+  --color-w-plinth: var(--w-plinth);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;   /* Newsreader, opsz pinned to 72 */
+  --font-wordmark: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@theme {
+  /* Type scale (v5). Two voices: display = Newsreader 300 (opsz 72) via `font-display` and h1; text = Archivo (UI 400/500,
+     wide headlines wdth 125 / 300). Names kept from v4: display-xl = v5 `display`, display-l = `title`, display-s = `head`.
+     Line-heights leave room for Czech carons and rings (ť ď ě ů ř) above the cap height. */
+  --text-display-xl: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);     --text-display-xl--line-height: 0.98;
+  --text-display-l: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);       --text-display-l--line-height: 1.04;
+  --text-display-m: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);   --text-display-m--line-height: 1.08;
+  --text-display-s: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);    --text-display-s--line-height: 1.12;
+  --text-wide: clamp(1.375rem, 1rem + 1.6vw, 2.5rem);          --text-wide--line-height: 1.08;
+  --text-title-l: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); --text-title-l--line-height: 1.18; --text-title-l--letter-spacing: -0.015em; --text-title-l--font-weight: 500;
+  --text-title-m: 1.25rem;   --text-title-m--line-height: 1.3;  --text-title-m--letter-spacing: -0.01em; --text-title-m--font-weight: 500;
+  --text-title-s: 1.0625rem; --text-title-s--line-height: 1.35; --text-title-s--letter-spacing: -0.005em; --text-title-s--font-weight: 500;
+  --text-lead: 1.125rem;     --text-lead--line-height: 1.55;
+  --text-body: 1rem;         --text-body--line-height: 1.55;
+  --text-meta: 0.875rem;     --text-meta--line-height: 1.35;
+  --text-caption: 0.8125rem; --text-caption--line-height: 1.4;
+  --text-fine: 0.8125rem;    --text-fine--line-height: 1.4; /* smallest allowed size, direction-v5 §3 (12 px Archivo was hard to read) */
+  --tracking-display: -0.01em;
+  --display-weight: 300;
+  --display-leading: 1.02;
+
+  --spacing-section: clamp(3rem, 2rem + 3vw, 5rem);
+  --spacing-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  --spacing-header: 4.25rem;   /* mobile 3.75rem */
+  --spacing-tap: 2.75rem;      /* 44 px minimum target */
+
+  --container-shop: 90rem;
+  --container-prose: 42rem;
+
+  /* Radius (v5): square everywhere; the bag count is the one circle (rounded-full). Old names alias these. */
+  --radius-photo: 0px;
+  --radius-control: 0px;
+  --radius-sheet: 0px;
+  --radius-case: var(--radius-photo);
+  --radius-panel: var(--radius-control);
+  --radius-window: var(--radius-sheet);
+
+  --shadow-float: 0 1px 2px rgb(27 26 23 / 0.06), 0 16px 40px -12px rgb(27 26 23 / 0.28);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-swap: cubic-bezier(0.6, 0, 0.2, 1);
+  --spacing-seam: 4px;       /* seam of the mosaic */
+  --spacing-pad: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-flight: cubic-bezier(0.3, 0.1, 0.3, 1);
+  --ease-spring: linear(0, 0.12 4%, 0.5 11%, 0.86 18%, 1.06 25%, 1.12 30%, 1.1 35%, 1.02 45%, 0.99 55%, 1);
+
+  --duration-fast: 140ms;    /* hover colour */
+  --duration-base: 240ms;    /* megamenu, popovers, toast */
+  --duration-slow: 420ms;    /* case lift, world tint */
+  --duration-drawer: 280ms;  /* drawer slide; starts 200 ms after click */
+  --duration-flight: 460ms;  /* product to bag/drawer row, total < 500 ms */
+  --duration-lights: 700ms;  /* case brightness .3 -> 1, once, no flicker */
+  --duration-finale: 600ms;  /* free shipping reached */
+
+  --animate-bag-bump: bag-bump 520ms var(--ease-spring);
+  --animate-drive-off: drive-off var(--duration-finale) var(--ease-in-out) forwards;
+  --animate-flip-in: flip-in var(--duration-finale) var(--ease-out);
+
+  @keyframes bag-hop { 40% { transform: translateY(-3px); } }
+  @keyframes bag-flip { from { transform: translateY(60%); opacity: 0; } }
+  @keyframes bag-bump { 30% { transform: scale(1.22) rotate(-6deg); } }
+  @keyframes drive-off { 0% { translate: -30% -62%; } 35% { translate: -10% -80%; } 100% { translate: 240% -62%; opacity: 0; } }
+  @keyframes flip-in { from { transform: rotateX(90deg); opacity: 0; } }
+  @keyframes nudge { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { font-synthesis: none; background: var(--c-paper); color: var(--c-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-variant-numeric: proportional-nums; }
+  body { overflow-x: clip; }
+  /* Page H1 speaks in the display voice; h2/h3 default to readable text titles. Big section h2s opt in with font-display. */
+  h1 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: var(--display-leading); text-wrap: balance; }
+  /* Prices, counts and the shipping meter line up in columns. */
+  [data-price], [data-testid$="price"], [data-testid="cart-total"], .ship { font-variant-numeric: tabular-nums; }
+  /* Italic is for quotes and material names in running text (<em>), never emphasis inside a heading. */
+  h1 em, h2 em, h3 em { font-style: normal; }
+  h2, h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+  ::selection { background: var(--c-line); color: var(--c-ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+}
+
+@utility tap { min-width: var(--spacing-tap); min-height: var(--spacing-tap); }
+/* Invisible 44x44 minimum hit area centred on the element; the look and layout stay unchanged. Adjacent targets may overlap. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--spacing-tap));
+    height: max(100%, var(--spacing-tap));
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ================= App additions (F1-2) ================= */
+@layer base {
+  html { scroll-padding-top: calc(var(--spacing-header) + 1rem); }
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  a { color: inherit; }
+  button { cursor: pointer; }
+  dialog { color: inherit; }
+  html:has(dialog[open]) { overflow: hidden; } /* scroll lock under drawer / search */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+}
+@media (max-width: 56rem) { :root { --spacing-header: 3.75rem; } }
+
+@utility container-shop { width: 100%; max-width: var(--container-shop); margin-inline: auto; padding-inline: var(--spacing-gutter); }
+@utility font-display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
+/* Italic cut is its own (non-preloaded) next/font instance, so italic display text names it explicitly. */
+.font-display.italic { font-family: var(--font-newsreader-italic), var(--font-display); }
+
+@layer components {
+  /* Card photo (H2): the material close-up fades in over the packshot on hover and on keyboard focus; never on touch. */
+  .product-macro { opacity: 0; transition: opacity 240ms ease-out; pointer-events: none; }
+  /* PERF-7: the macro is inserted on the first hover/focus (HoverMacro) and shows once decoded (data-loaded). */
+  @media (hover: hover) { [data-product-card]:hover .product-macro[data-loaded] { opacity: 1; } }
+  [data-product-card]:has(:focus-visible) .product-macro[data-loaded] { opacity: 1; }
+  @media (hover: none) { .product-macro { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .product-macro { transition: none; } }
+
+  /* Card size row (V5-4): slides up over the bottom edge of the photo. */
+  @keyframes size-rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+  .size-row { animation: size-rise 200ms ease-out; }
+  @media (prefers-reduced-motion: reduce) { .size-row { animation: none; } }
+
+  /* department link: plain text, the current one underlined 2 px in ink, hover in ink */
+  .nav-label { padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+  .nav-btn:hover .nav-label { border-color: var(--c-ink); }
+  .nav-btn[aria-current="page"] .nav-label { border-color: var(--c-accent); }
+  [data-open="true"] > .nav-btn .nav-label { border-color: var(--c-ink); }
+  /* the hidden panel toggle shows its focus on the department label */
+  div:has(> .nav-toggle:focus-visible) .nav-label { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+  /* megamenu panel */
+  .mega { opacity: 0; translate: 0 -6px; visibility: hidden;
+    transition: opacity var(--duration-base), translate var(--duration-base) var(--ease-out), visibility 0s var(--duration-base); }
+  .mega[data-open="true"] { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+
+  /* drawer + overlay dialogs */
+  .sheet { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; background: var(--c-paper); color: var(--c-ink); }
+  .sheet::backdrop { background: var(--c-scrim); }
+  .sheet[open] { animation: sheet-in var(--duration-drawer) var(--ease-out); }
+  .sheet--left { inset: 0 auto 0 0; width: min(100vw, 26rem); height: 100dvh; }
+  .sheet--top { inset: 0 0 auto 0; width: 100vw; }
+  .sheet--top[open] { animation-name: sheet-down; }
+
+  .bag-bump { animation: var(--animate-bag-bump); }
+  .bag-hop { animation: bag-hop 240ms var(--ease-out); }
+  .bag-flip { animation: bag-flip 240ms var(--ease-out) 80ms backwards; }
+  @media (prefers-reduced-motion: reduce) { .bag-hop { animation: none; } .bag-flip { animation: none; } }
+}
+@keyframes sheet-in { from { translate: -100% 0; } }
+@keyframes sheet-down { from { translate: 0 -100%; } }
+
+/* ================= Cart UI (F2-2) ================= */
+@layer components {
+  .sheet--right { inset: 0 0 0 auto; width: min(100vw, 28rem); height: 100dvh; border-left: 1px solid var(--c-line); border-radius: 0; }
+  .sheet--right[open] { animation: sheet-in-right var(--duration-drawer) var(--ease-out) var(--drawer-delay, 0ms) backwards; }
+  .sheet--right[open]::backdrop { animation: fade-in var(--duration-drawer) linear var(--drawer-delay, 0ms) backwards; }
+
+  .cart-flyer { position: fixed; z-index: 2147483647; pointer-events: none; border-radius: var(--radius-photo); overflow: hidden; background: var(--w-wall, #f4f2ee);
+    box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.35); will-change: transform; }
+  .cart-flyer img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .cart-line-new { animation: cart-line-new 1800ms var(--ease-out); }
+
+  /* free shipping meter: --p 0..1; a sentence and a 2 px line, ink, stays ink once reached */
+  .ship { display: grid; gap: 0.5rem; padding: 0.75rem 1.25rem 1rem; }
+  .ship--page { padding: 0; color: var(--c-ink); }
+  .ship__msg { font-size: 0.9375rem; min-height: 1.5em; }
+  .ship__line { height: 2px; background-color: var(--c-line);
+    background-image: linear-gradient(var(--c-accent), var(--c-accent)); background-repeat: no-repeat; background-size: calc(var(--p) * 100%) 100%;
+    transition: --p 300ms var(--ease-out); }
+  .ship.is-free .ship__line { background-image: linear-gradient(var(--c-tape), var(--c-tape)); }
+}
+@keyframes sheet-in-right { from { translate: 100% 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes dim-fade { from { opacity: 0; } }
+@keyframes cart-line-new { 0%, 45% { background: var(--c-paper-2); } 100% { background: transparent; } }
+
+/* ================= Category page (F1-3, additions only) ================= */
+@layer components {
+  .sheet--right { inset: 0 0 0 auto; width: min(100vw, 26rem); height: 100dvh; }
+  .sheet--right[open] { animation-name: sheet-in-right; }
+  /* Results appear at once; while the next ones load they dim slightly, and the light of new cases catches up in 200 ms. */
+  [data-results][data-pending], [data-listing-pending] [data-results] { opacity: 0.72; transition: opacity 120ms; }
+}
+@keyframes sheet-in-right { from { translate: 100% 0; } }
+
+/* F1-4 product detail */
+@layer components {
+  .pdp-track { scrollbar-width: none; }
+  .pdp-track::-webkit-scrollbar { display: none; }
+  .pdp-struck { background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--color-line) 50%, transparent calc(50% + 0.75px)); }
+  .pdp-shake { animation: pdp-shake 300ms var(--ease-out, ease-out); }
+  .pdp-lightbox[open] { display: block; }
+  /* Flat photo plane like the gallery: the white-background photo multiplies into it. */
+  .pdp-lightbox { background-color: var(--c-photo); }
+  /* Dark: the plane goes dark so ink text stays readable; the photo itself keeps its lit card (below). */
+  .dark .pdp-lightbox { background-color: var(--c-paper); }
+  .lb-stage { container-type: size; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .lb-frame { will-change: transform; transform-origin: center; border-radius: 1.25rem; overflow: hidden; --lb-w: min(100cqw, calc(100cqh * var(--r))); width: var(--lb-w); }
+  /* the whole frame multiplies into the light scene (isolated images would not); not in dark mode, see below */
+  :root:not(.dark) .lb-frame:not(.lb-frame--photo) { mix-blend-mode: multiply; }
+  /* Dark mode: the photo stays on a lit card (a white-background photo cannot multiply into the dark plane). */
+  .dark .lb-frame:not(.lb-frame--photo) { background: #f3f3f1; }
+  /* Phone: fit to the height (up to 1.7x the width, pan the rest) so the product is bigger than in the gallery. */
+  @media (max-width: 40rem) { .lb-frame { --lb-w: min(calc(100cqh * var(--r)), 170cqw); } }
+  .lb-frame--ease { transition: transform 280ms var(--ease-out); }
+  .lb-hires { opacity: 0; transition: opacity 240ms var(--ease-out); }
+  .lb-hires[data-ready] { opacity: 1; }
+  .lb-spin { width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 2px solid rgb(255 255 255 / 0.25); border-top-color: var(--c-lamp); animation: lb-spin 800ms linear infinite; }
+  @keyframes lb-spin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-frame--ease, .lb-hires { transition: none; }
+    .lb-spin { animation: none; }
+  }
+  .pdp-prose { font-size: 1.0625rem; line-height: 1.7; color: var(--color-ink); }
+  .pdp-prose > * + * { margin-top: 1em; }
+  .pdp-prose h2, .pdp-prose h3, .pdp-prose h4 { font-weight: 700; line-height: 1.25; margin-top: 1.6em; }
+  .pdp-prose ul { list-style: disc; padding-left: 1.25em; }
+  .pdp-prose ol { list-style: decimal; padding-left: 1.25em; }
+  .pdp-prose a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .pdp-prose table { width: 100%; border-collapse: collapse; }
+  .pdp-prose td, .pdp-prose th { border-bottom: 1px solid var(--color-line); padding: 0.5em 0.75em 0.5em 0; text-align: left; }
+  /* Editorial description: the opening paragraph is the lead. */
+  .pdp-prose-lead > p:first-child { font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); line-height: 1.5; letter-spacing: -0.01em; text-wrap: pretty; }
+
+  /* Dimension drawing: the case wall stays lit in dark mode, so the ink is fixed (#1b1a17 on wall ≥ 13:1). */
+  .dim-drawing { color: #1b1a17; }
+  .dim-drawing line { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .dim-drawing .dim-ext { stroke-opacity: 0.45; stroke-dasharray: 3 3; }
+  .dim-drawing .dim-line { stroke-width: 1.25; }
+  .dim-drawing .dim-on-fabric { filter: drop-shadow(0 0 1.5px var(--w-wall)) drop-shadow(0 0 1px var(--w-wall)); }
+  .dim-label { position: absolute; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600;
+    font-size: clamp(0.8125rem, 0.7rem + 0.45vw, 1.0625rem); line-height: 1.2; }
+  .dim-label-x { transform: translate(-50%, 0.45em); text-align: center; }
+  .dim-label-y { transform: translate(0.6em, -50%); }
+  /* Over the fabric: a small lit tag so the value stays legible on any colour. */
+  .dim-label-on { transform: translate(-50%, calc(-100% - 0.35em)); padding: 0.3em 0.7em; border-radius: 999px; background: color-mix(in oklab, var(--w-wall) 96%, white); box-shadow: 0 1px 4px rgb(0 0 0 / 0.16); }
+  .dim-label-below { transform: translate(-50%, 0.5em); }
+  .dim-name { display: block; font-weight: 400; font-size: max(0.8em, var(--text-fine)); opacity: 0.9; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .dim-drawing .dim-line { animation: dim-fade linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      .dim-drawing .dim-label { animation: dim-fade linear both; animation-timeline: view(); animation-range: entry 15% entry 70%; }
+    }
+  }
+  /* Garment drawings: one value per size, the checked size radio picks which (no JS). */
+  .dim-set .dim-v[data-i] { display: none; }
+  .dim-set:has(input[data-i="0"]:checked) .dim-v[data-i="0"],
+  .dim-set:has(input[data-i="1"]:checked) .dim-v[data-i="1"],
+  .dim-set:has(input[data-i="2"]:checked) .dim-v[data-i="2"],
+  .dim-set:has(input[data-i="3"]:checked) .dim-v[data-i="3"],
+  .dim-set:has(input[data-i="4"]:checked) .dim-v[data-i="4"],
+  .dim-set:has(input[data-i="5"]:checked) .dim-v[data-i="5"],
+  .dim-set:has(input[data-i="6"]:checked) .dim-v[data-i="6"],
+  .dim-set:has(input[data-i="7"]:checked) .dim-v[data-i="7"] { display: inline; }
+  .dim-pick label { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding: 0 0.75rem; border-radius: 999px;
+    border: 1px solid var(--color-line); font-weight: 600; cursor: pointer; transition: background-color var(--duration-fast), color var(--duration-fast); }
+  .dim-pick input:checked + label { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .dim-pick input:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+body:has(.pdp-sticky) { padding-bottom: calc(4.5rem + var(--cookie-h, 0px)); }
+/* Lifted above the cookie bar with `translate` (not `bottom`): a late-mounting cookie bar must not count as layout shift. */
+.pdp-sticky { translate: 0 calc(-1 * var(--cookie-h, 0px)); }
+/* Mobile: the docked buy bar is hidden while the main CTA is on screen and slides in when it leaves. */
+@media (max-width: 63.999rem) {
+  .pdp-sticky { transition: transform var(--duration-base), visibility 0s linear var(--duration-base); }
+  .pdp-sticky[data-hidden="true"] { transform: translateY(100%); visibility: hidden; }
+  .pdp-sticky[data-hidden="false"] { transition: transform var(--duration-base), visibility 0s; }
+}
+@media (max-width: 63.999rem) and (prefers-reduced-motion: reduce) {
+  .pdp-sticky, .pdp-sticky[data-hidden="false"] { transition: none; }
+}
+/* Mobile: while the cookie bar is up, the collapsed hood bar waits; the buy bar stacks above the cookie bar
+   (bottom: var(--cookie-h)) so the first screen keeps a buy action. */
+@media (max-width: 39.999rem) {
+  body:has(.cookie-bar) [data-hood-panel][data-min]:not([data-compact]) { visibility: hidden; }
+}
+/* An explicitly opened (expanded) hood panel wins over the cookie bar on every viewport: the bar steps aside
+   (hidden, not dismissed, no consent recorded) and returns when the panel is closed or collapsed. */
+body:has([data-hood-panel]:is(:not([data-min]), [data-compact])) { --cookie-h: 0px; }
+body:has([data-hood-panel]:is(:not([data-min]), [data-compact])) .cookie-bar { visibility: hidden; pointer-events: none; }
+/* Cart page: the inline checkout CTA exists only while the cookie bar hides the fixed bar (mobile). */
+.cart-inline-cta { display: none; }
+@media (max-width: 39.999rem) {
+  body:has(.cookie-bar) .cart-inline-cta { display: block; }
+  body:has(.cookie-bar) [data-testid="cart-sticky"] { display: none; }
+}
+@media (min-width: 64rem) {
+  body:has(.pdp-sticky) { padding-bottom: var(--cookie-h, 0px); }
+  .pdp-sticky { bottom: auto; translate: none; }
+  .pdp-sticky[data-out="false"] { transform: translateY(-100%); visibility: hidden; }
+}
+@keyframes pdp-shake {
+  0%, 100% { translate: 0; }
+  20% { translate: -8px 0; }
+  40% { translate: 7px 0; }
+  60% { translate: -5px 0; }
+  80% { translate: 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdp-shake { animation: none; }
+}
+/* Keep focused or scrolled-to controls clear of the docked mobile buy bar. */
+html:has(.pdp-sticky) { scroll-padding-bottom: 5.5rem; }
+@media (min-width: 64rem) { html:has(.pdp-sticky) { scroll-padding-bottom: 0; scroll-padding-top: 8rem; } }
+/* 2. Card → detail: the clicked product photo flies to the PDP gallery (React <ViewTransition share="morph">).
+   The header stays put; the page underneath is not animated (root animation is off above). */
+::view-transition { pointer-events: none; }
+::view-transition-group(.morph) { animation-duration: 460ms; animation-timing-function: var(--ease-out); z-index: 50; }
+::view-transition-image-pair(.morph) { isolation: auto; }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; animation-duration: 460ms; }
+/* Z5: the rest of the page steps back and the new one rises under the flying photo ([locale]/template.tsx).
+   Browser Back runs the flight by hand (BackMorph) and crossfades the root the same way. */
+::view-transition-old(.page-out), html[data-vt-back]::view-transition-old(root) { animation: vt-page-out 160ms var(--ease-out) both; }
+::view-transition-new(.page-in), html[data-vt-back]::view-transition-new(root) { animation: vt-page-in 340ms var(--ease-out) 90ms both; }
+@keyframes vt-page-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Demo notice: dark band above everything, scrolls away (the sticky header sits below it). Wraps on phones, server-rendered, so no shift. */
+.demo-notice { background: var(--c-panel); color: var(--c-on-panel); font-size: var(--text-caption); }
+.demo-notice__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.75rem; padding-block: 0.375rem; min-height: 2.25rem; text-align: center; }
+.demo-notice a { color: var(--c-on-panel); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+.demo-notice a:hover { text-decoration-thickness: 2px; }
+/* Phones get the short line, so the band stays one line and the fold keeps the H1 and first products. */
+.demo-notice__long { display: none; }
+/* Phones: the link always takes its own line. Whether text + link fit on one line depended on the font
+   (fallback vs Archivo), and the swap shifted the page (CLS 0.14 in Lighthouse). */
+@media (max-width: 39.999rem) { .demo-notice__row > a { flex-basis: 100%; } }
+@media (min-width: 40rem) { .demo-notice__long { display: inline; } .demo-notice__short { display: none; } }
+/* Desktop: one 22 px line, so first-viewport budgets on 1280x720 / 1366x768 laptops still hold. */
+@media (min-width: 40rem) {
+  .demo-notice__row { min-height: 0; padding-block: 0.1875rem; line-height: 1rem; }
+}
+
+/* "Pod kapotou" sits beside the buy box (left) and steps aside while a modal sheet (search, cart) dims the page. */
+body:has(dialog[open]) [data-hood-panel],
+body:has(dialog[open]) [data-hood-xray] { visibility: hidden; }
+
+/* PDP buy box on short laptop screens (1280x720, 1366x768): the whole CTA stays above the fold. */
+@media (max-height: 820px) and (min-width: 64rem) {
+  [data-pdp-buy] { gap: 1rem; }
+  [data-pdp-buy] [data-pdp-title] { font-size: clamp(2rem, 0.6rem + 2.9vw, 3.25rem); }
+  [data-pdp-buy] [data-pdp-lead] { margin-top: 0.5rem; line-height: 1.5; }
+  [data-pdp-buy] [data-pdp-options] { gap: 0.75rem; }
+  [data-pdp-buy] [data-pdp-free-shipping] { margin-top: 0.25rem; }
+}
+
+/* ---------- Footer signature: Shoptet Premium + Webotvůrci tile (white W mask on an accent gradient) ---------- */
+.sig-link { color: var(--c-ink-3); transition: color .2s ease; }
+.sig-link:hover, .sig-link:focus-visible { color: var(--c-ink); }
+.dark .sig-logo { filter: invert(1); }
+.sig-icon { position: relative; display: inline-block; width: 24px; height: 24px; flex: none; border-radius: 6px;
+  background: linear-gradient(135deg, #1b1a17 0%, #76736c 50%, #1b1a17 100%); background-size: 200% 200%; background-position: 0 0; }
+.sig-icon::before { content: ""; position: absolute; inset: 0; background-color: #fff;
+  -webkit-mask: url("/webotvurci-w.svg") center / 16px auto no-repeat; mask: url("/webotvurci-w.svg") center / 16px auto no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .sig-icon, .sig-icon::before { transition: background-position .4s ease, transform .3s ease; }
+  .sig-agency:hover .sig-icon, .sig-agency:focus-visible .sig-icon { background-position: 100% 100%; transform: rotate(-8deg) scale(1.1); }
+  .sig-agency:hover .sig-icon::before, .sig-agency:focus-visible .sig-icon::before { transform: rotate(8deg); }
+}
+
+/* ---------- Cookie consent: a dark panel docked to the bottom edge, its top edge lit like a case lamp. ----------
+   Full width on every viewport. It publishes its height as --cookie-h: the page end (body padding), the docked
+   buy bar and the hood pill sit above it. Slides up once; reduced motion just appears. */
+body { padding-bottom: var(--cookie-h, 0px); }
+.cookie-bar {
+  position: fixed; inset: auto 0 0; z-index: 60; color: var(--c-on-panel);
+  background: color-mix(in oklab, color-mix(in oklab, var(--c-panel) 80%, #000) 95%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  padding: 0.75rem var(--spacing-gutter) calc(0.75rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.55);
+  animation: cookie-in 520ms var(--ease-out) both;
+}
+.cookie-bar__inner { animation: cookie-copy 520ms var(--ease-out) 80ms both; }
+@keyframes cookie-copy { from { opacity: 0; } }
+/* The lamp strip: a hairline of lamp light that fades out at both ends, with a soft upward glow. */
+.cookie-bar::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--c-lamp) 85%, transparent) 22%, var(--c-lamp) 50%, color-mix(in oklab, var(--c-lamp) 85%, transparent) 78%, transparent);
+  box-shadow: 0 0 18px 1px color-mix(in oklab, var(--c-lamp) 35%, transparent);
+}
+/* Mobile is compact (V5-13): one text line, then Customise + the two equal choices in one row, so the first
+   row of cards keeps its names and prices visible above the bar. */
+.cookie-bar__inner { max-width: 90rem; margin-inline: auto; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "copy copy" "set act"; gap: 0.5rem 0.25rem; }
+.cookie-bar__copy { grid-area: copy; align-self: center; }
+.cookie-bar__set { grid-area: set; align-self: center; margin-left: -0.75rem; }
+@media (max-width: 39.999rem) { .cookie-bar__short { display: none; } }
+.cookie-bar__actions { grid-area: act; }
+/* Mobile: heading and the short line run as one paragraph, so the sheet stays two text lines + one button row. */
+.cookie-bar__copy { font-size: 0.8125rem; line-height: 1.45; }
+.cookie-bar__copy > * { display: inline; }
+.cookie-bar__title { margin-right: 0.375rem; font-size: 0.875rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; color: var(--c-on-panel); }
+.cookie-bar__text { font-size: 0.8125rem; line-height: 1.45; color: var(--c-on-panel-2); }
+.cookie-bar__long { display: none; }
+.cookie-bar__link { color: var(--c-on-panel); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--c-lamp) 55%, transparent); white-space: nowrap; }
+.cookie-bar__link:hover { text-decoration-color: var(--c-lamp); }
+.cookie-bar__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.cookie-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.5rem 1rem;
+  border-radius: var(--radius-control); font-size: 0.875rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--duration-fast), box-shadow var(--duration-fast), color var(--duration-fast), transform var(--duration-fast);
+}
+.cookie-btn:active { transform: scale(0.97); }
+.cookie-bar .cookie-btn:focus-visible, .cookie-panel :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.cookie-btn--lamp { background: var(--c-on-panel); color: var(--c-panel); }
+.cookie-btn--lamp:hover { background: #ffffff; }
+.cookie-btn--line { color: var(--c-on-panel); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c-on-panel) 70%, transparent); }
+.cookie-btn--line:hover { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1.5px var(--c-on-panel); }
+.cookie-btn--quiet { padding-inline: 0.75rem; color: var(--c-on-panel); text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: rgb(255 255 255 / 0.35); }
+.cookie-btn--quiet:hover { text-decoration-color: currentColor; background: rgb(255 255 255 / 0.06); }
+@media (min-width: 40rem) {
+  .cookie-bar { padding-block: 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  .cookie-bar__inner { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "copy set act"; align-items: center; column-gap: 0.5rem; }
+  .cookie-bar__copy { margin-right: 2rem; }
+  .cookie-bar__set { align-self: center; margin: 0; }
+  .cookie-bar__copy { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
+  .cookie-bar__copy > * { display: block; }
+  .cookie-bar__title { margin-right: 0; }
+  .cookie-bar__title { font-size: 1rem; }
+  .cookie-bar__text { font-size: 0.875rem; max-width: 46rem; }
+  .cookie-btn { padding-inline: 1.25rem; }
+  .cookie-btn--line, .cookie-btn--lamp { min-width: 9.5rem; }
+}
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .cookie-bar__copy { grid-template-columns: minmax(0, 1fr); row-gap: 0.125rem; }
+}
+@media (min-width: 64rem) {
+  .cookie-bar__long { display: inline; }
+  .cookie-bar__short { display: none; }
+}
+/* The bar rises from the bottom edge as a wipe (clip-path), so its box and buttons never move: clickable at once. */
+@keyframes cookie-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-2rem 0 0 0); } }
+@keyframes cookie-sheet { from { transform: translateY(100%); } }
+
+/* Category dialog: same dark material; a centred panel on desktop, a bottom sheet on mobile. */
+.cookie-panel {
+  margin: auto auto 0; width: 100%; max-width: 100%; max-height: min(88dvh, 40rem); padding: 0; border: 0;
+  border-radius: var(--radius-window) var(--radius-window) 0 0; overflow: auto;
+  background: var(--c-panel); color: var(--c-on-panel);
+  box-shadow: 0 -1px 0 color-mix(in oklab, var(--c-lamp) 60%, transparent), 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+.cookie-panel::backdrop { background: var(--c-scrim); }
+.cookie-panel[open] { animation: cookie-sheet 380ms var(--ease-out) both; }
+.cookie-panel[open]::backdrop { animation: cookie-fade 300ms linear both; }
+@keyframes cookie-fade { from { opacity: 0; } }
+.cookie-panel__body { display: grid; gap: 1.25rem; padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.cookie-panel__close { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.5rem 0 0;
+  border-radius: 999px; color: var(--c-on-panel-2); }
+.cookie-panel__close:hover { color: var(--c-on-panel); background: rgb(255 255 255 / 0.08); }
+.cookie-panel__list { display: grid; border-block: 1px solid rgb(255 255 255 / 0.12); }
+.cookie-panel__list > li + li { border-top: 1px solid rgb(255 255 255 / 0.12); }
+.cookie-cat { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1rem 0; cursor: pointer; }
+.cookie-cat:has(:disabled) { cursor: default; }
+.cookie-cat__note { margin-left: 0.625rem; font-size: 0.75rem; font-weight: 600; color: var(--c-lamp); }
+.cookie-panel__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+/* Switch: a lamp that lights up. */
+.cookie-switch {
+  appearance: none; flex: none; position: relative; width: 3rem; height: 1.75rem; border-radius: 999px; cursor: pointer;
+  background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  transition: background-color var(--duration-base), box-shadow var(--duration-base);
+}
+.cookie-switch::after {
+  content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.25rem; height: 1.25rem; border-radius: 999px;
+  background: var(--c-on-panel-2); transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-base);
+}
+.cookie-switch:checked { background: var(--c-lamp); box-shadow: 0 0 18px -2px rgb(242 241 238 / 0.45); }
+.cookie-switch:checked::after { transform: translateX(1.25rem); background: var(--c-panel); }
+.cookie-switch:disabled { cursor: default; opacity: 0.72; }
+@media (min-width: 40rem) {
+  .cookie-panel { margin: auto; width: min(92vw, 34rem); border-radius: var(--radius-window);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-lamp) 60%, transparent), 0 30px 80px -20px rgb(0 0 0 / 0.6); }
+  .cookie-panel[open] { animation-name: cookie-pop; }
+  .cookie-panel__body { padding: 2rem; }
+  .cookie-panel__actions { display: flex; justify-content: flex-end; }
+  .cookie-panel__actions .cookie-btn { min-width: 9.5rem; }
+}
+@keyframes cookie-pop { from { opacity: 0; transform: translateY(1.25rem) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .cookie-bar, .cookie-bar__inner, .cookie-panel[open], .cookie-panel[open]::backdrop { animation: none; }
+  .cookie-switch, .cookie-switch::after { transition: none; }
+}
+
+/* V5-8: the filter sheet is a bottom sheet on phones (drawer from the right from md up). */
+@media (max-width: 47.99rem) {
+  .sheet--filters { inset: auto 0 0 0; width: 100vw; height: auto; max-height: 88dvh; border-left: 0; border-top: 1px solid var(--c-line); }
+  .sheet--filters > div { max-height: 88dvh; height: auto; }
+  .sheet--filters[open] { animation: sheet-up var(--duration-drawer) var(--ease-out) backwards; }
+  .sheet--filters[open]::backdrop { animation: fade-in var(--duration-drawer) linear backwards; }
+}
+@keyframes sheet-up { from { translate: 0 100%; } }

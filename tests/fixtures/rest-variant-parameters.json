@@ -1,0 +1,36 @@
+{
+ "data": {
+  "variants": [
+   {
+    "code": "21/XL",
+    "parameters": [
+     {
+      "paramName": "Velikost",
+      "paramIndex": "velikost",
+      "paramValue": "XL",
+      "rawValue": "xl",
+      "color": null,
+      "image": null,
+      "valuePriority": 1,
+      "displayName": null
+     }
+    ]
+   },
+   {
+    "code": "21/XXL",
+    "parameters": [
+     {
+      "paramName": "Velikost",
+      "paramIndex": "velikost",
+      "paramValue": "XXL",
+      "rawValue": "xxl",
+      "color": null,
+      "image": null,
+      "valuePriority": 2,
+      "displayName": null
+     }
+    ]
+   }
+  ]
+ }
+}

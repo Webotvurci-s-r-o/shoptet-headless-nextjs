@@ -1,0 +1,16 @@
+# Tajné údaje – nikdy necommitovat
+.env
+.env.*
+!.env.example
+
+node_modules/
+.next/
+dist/
+.DS_Store
+.cache/
+tmp/
+test-results/
+playwright-report/
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts

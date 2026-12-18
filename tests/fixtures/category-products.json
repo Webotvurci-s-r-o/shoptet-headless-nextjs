@@ -1,0 +1,152 @@
+{
+ "filteredCategoryProducts": {
+  "pageInfo": {
+   "hasNextPage": false,
+   "page": 1,
+   "totalPages": 1,
+   "totalCount": 3
+  },
+  "edges": [
+   {
+    "node": {
+     "id": "960",
+     "name": "Test Dominiky produkt",
+     "indexName": "test-dominiky-produkt",
+     "url": "https://656562.myshoptet.com/panske-obleceni/test-dominiky-produkt/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": null,
+     "brand": null,
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "10.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "10.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "1071",
+         "price": {
+          "current": {
+           "amount": "10.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "996",
+     "name": "AR2",
+     "indexName": "ar2",
+     "url": "https://656562.myshoptet.com/panske-obleceni/ar2/",
+     "hasVariants": false,
+     "isOrderable": true,
+     "image": null,
+     "brand": null,
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "20.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "20.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "UNAVAILABLE",
+      "label": "Momentálně nedostupné",
+      "isAvailable": false
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "1107",
+         "price": {
+          "current": {
+           "amount": "20.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "21",
+     "name": "Nike The Next",
+     "indexName": "nike-the-next",
+     "url": "https://656562.myshoptet.com/panske-obleceni/nike-the-next/",
+     "hasVariants": true,
+     "isOrderable": true,
+     "image": {
+      "src": "https://cdn.myshoptet.com/usr/656562.myshoptet.com/user/shop/detail/21-1.jpg?6687e6a7",
+      "description": null,
+      "width": 423,
+      "height": 318
+     },
+     "brand": {
+      "name": "Nike",
+      "indexName": "nike"
+     },
+     "flags": [],
+     "priceRange": {
+      "min": {
+       "amount": "260.00",
+       "currencyCode": "CZK"
+      },
+      "max": {
+       "amount": "260.00",
+       "currencyCode": "CZK"
+      }
+     },
+     "earliestAvailability": {
+      "type": "IN_STOCK",
+      "label": "Skladem",
+      "isAvailable": true
+     },
+     "variants": {
+      "edges": [
+       {
+        "node": {
+         "id": "398",
+         "price": {
+          "current": {
+           "amount": "260.00",
+           "currencyCode": "CZK"
+          },
+          "discount": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

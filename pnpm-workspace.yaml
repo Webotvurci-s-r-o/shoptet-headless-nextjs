@@ -1,0 +1,5 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+overrides:
+  "graphql-config>minimatch": "^11.0.8"
