@@ -6,6 +6,8 @@ It shows what the Headless API can do today and fills its gaps with adapters.
 
 Live demo: https://headless.webotvurci.com
 
+Article (Czech): [Headless e-shop na Shoptetu](https://www.webotvurci.cz/blog/headless-eshop-shoptet/) – what headless is, who it is for and how this demo works.
+
 ## Architecture
 
 - **Tokens only on the server.** Merchant token, access token, REST token and `cartId` never reach the browser.
@@ -67,6 +69,9 @@ Made by [Webotvůrci](https://www.webotvurci.cz).
 Headless e-shop nad Shoptet Headless API a Premium REST API (Next.js App Router, RSC). Ukazuje, co Headless API umí,
 a jeho mezery (parametry variant, vyhledávání, URL menu) řeší adaptéry. Tokeny zůstávají jen na serveru, katalog je
 statický s revalidací přes tagy a webhooky, košík běží přes server actions a pokladna je Shoptet.
+
+Živé demo: https://headless.webotvurci.com. Co je headless, pro koho dává smysl a jak demo funguje, popisuje
+článek [Headless e-shop na Shoptetu](https://www.webotvurci.cz/blog/headless-eshop-shoptet/).
 
 Spuštění nad vlastním shopem: zkopíruj `.env.example` do `.env.local`, doplň tokeny, `pnpm install`, `pnpm dev`.
 `pnpm check` běží bez tokenů, `pnpm build` a e2e testy tokeny potřebují. Headless API je beta. Je to demo bez podpory;
