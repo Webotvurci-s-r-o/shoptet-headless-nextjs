@@ -41,7 +41,7 @@ test("coat on-model caption: below the photo, clear of the zoom button, in the l
   const second = slides.last();
   await second.scrollIntoViewIfNeeded();
   const caption = page.getByTestId("model-caption");
-  await expect(caption).toHaveText("Modelka měří 172 cm a má na sobě M");
+  await expect(caption).toHaveText("Na fotce: výška 172 cm, velikost M");
   const zoom = page.getByRole("button", { name: "Zvětšit" }).first();
   const [c, z, f] = await Promise.all([caption.boundingBox(), zoom.boundingBox(), second.boundingBox()]);
   expect(c && z && f).toBeTruthy();
@@ -51,5 +51,5 @@ test("coat on-model caption: below the photo, clear of the zoom button, in the l
   expect(c!.y).toBeGreaterThanOrEqual(f!.y + f!.height - 1);
   await page.screenshot({ path: `tmp/shots/av6-caption-${info.project.name}.png` });
   await zoom.click();
-  await expect(page.getByTestId("model-caption-lightbox")).toHaveText("Modelka měří 172 cm a má na sobě M");
+  await expect(page.getByTestId("model-caption-lightbox")).toHaveText("Na fotce: výška 172 cm, velikost M");
 });

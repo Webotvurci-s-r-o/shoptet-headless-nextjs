@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // AS1 (v4): the wool coat gallery ends with the on-model photo, with height and size in a caption under it.
 const CASES = [
-  { url: "/bundy-a-kabaty/vlneny-kabat/", caption: "Modelka měří 172 cm a má na sobě M", shot: "on-model-coat-cs" },
+  { url: "/bundy-a-kabaty/vlneny-kabat/", caption: "Na fotce: výška 172 cm, velikost M", shot: "on-model-coat-cs" },
   { url: "/en/bundy-a-kabaty/vlneny-kabat/", caption: "Model is 172 cm and wears M", shot: "on-model-coat-en" },
 ];
 

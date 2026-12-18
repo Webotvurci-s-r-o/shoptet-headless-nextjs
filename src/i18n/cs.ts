@@ -363,7 +363,7 @@ export const cs = {
     zoomedHintMouse: "Kliknutím oddálíte, tažením posunete",
     zoomedHintTouch: "Dvojím klepnutím oddálíte",
     loadingPhoto: "Načítám fotku ve vysokém rozlišení",
-    modelCaption: (height: number, size: string) => `Modelka měří ${height} cm a má na sobě ${size}`,
+    modelCaption: (height: number, size: string) => `Na fotce: výška ${height} cm, velikost ${size}`,
     illustrative: "Ilustrační scéna",
     inColor: (color: string) => `v barvě ${color.charAt(0).toUpperCase()}${color.slice(1)}`,
     rating: (avg: string) => `Hodnocení ${avg} z 5`,
